@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050817">
-<title>PYRO ZONE | Premium Gallery</title>
+<title>PYRO ZONE | Premium</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -47,7 +47,7 @@ header{
  position:sticky;
  top:0;
  z-index:20;
- background:#050817df;
+ background:#050817eF;
  backdrop-filter:blur(16px);
  border-bottom:1px solid #168cff55;
 }
@@ -77,7 +77,7 @@ header{
  to{background-position:200% center}
 }
 
-nav{display:flex;gap:25px}
+nav{display:flex;gap:22px;flex-wrap:wrap}
 
 nav a{
  color:#dceaff;
@@ -90,7 +90,7 @@ nav a{
 nav a:hover{color:var(--blue)}
 
 .hero{
- min-height:440px;
+ min-height:420px;
  display:flex;
  align-items:center;
  justify-content:center;
@@ -121,22 +121,23 @@ nav a:hover{color:var(--blue)}
  font-size:17px;
 }
 
-.hero-button{
+.button{
  display:inline-block;
- padding:15px 28px;
+ padding:13px 23px;
  border:1px solid var(--blue);
  border-radius:40px;
  color:white;
  text-decoration:none;
  background:#0879c833;
- box-shadow:0 0 20px #008cff44;
+ cursor:pointer;
  transition:.3s;
+ font-weight:bold;
 }
 
-.hero-button:hover{
+.button:hover{
  background:#0879c8;
  transform:translateY(-3px);
- box-shadow:0 0 30px #008cff99;
+ box-shadow:0 0 25px #008cff99;
 }
 
 .section{
@@ -153,7 +154,49 @@ nav a:hover{color:var(--blue)}
  margin-bottom:12px;
 }
 
-.section-heading p{color:#9db1d1}
+.section-heading p{color:#9db1d1;line-height:1.7}
+
+.qr-card{
+ max-width:390px;
+ margin:auto;
+ padding:25px;
+ text-align:center;
+ background:linear-gradient(145deg,#172748,#091225);
+ border:1px solid #248bd766;
+ border-radius:22px;
+ box-shadow:0 0 25px #008cff33;
+}
+
+.qr-box{
+ background:white;
+ padding:12px;
+ width:max-content;
+ max-width:100%;
+ margin:20px auto;
+ border-radius:12px;
+ min-width:224px;
+ min-height:224px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.qr-box img,.qr-box canvas{
+ max-width:100%;
+ height:auto;
+}
+
+.qr-buttons{
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+
+.qr-note{
+ color:#91a7c8;
+ font-size:13px;
+ margin-top:15px;
+}
 
 .toolbar{
  max-width:550px;
@@ -196,7 +239,7 @@ nav a:hover{color:var(--blue)}
 }
 
 .photo-item:hover{
- transform:translateY(-8px);
+ transform:translateY(-7px);
  border-color:#00cfff;
  box-shadow:0 12px 30px #008cff33;
 }
@@ -292,8 +335,8 @@ footer{
 
 @media(max-width:600px){
  .header-inner{flex-direction:column;gap:15px}
- nav{gap:20px}
- .hero{min-height:360px}
+ nav{gap:17px;justify-content:center}
+ .hero{min-height:350px}
  .hero h1{letter-spacing:3px}
  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .photo-item img{height:160px}
@@ -314,6 +357,7 @@ footer{
   <div class="logo">PYRO ZONE</div>
   <nav>
    <a href="#domov">DOMOV</a>
+   <a href="#qr">QR KÓD</a>
    <a href="#galeria">GALÉRIA</a>
   </nav>
  </div>
@@ -327,7 +371,35 @@ footer{
    Objav fotografie v novom dizajne a vychutnaj si
    prémiový vzhľad stránky.
   </p>
-  <a class="hero-button" href="#galeria">OTVORIŤ GALÉRIU ↓</a>
+  <a class="button" href="#galeria">OTVORIŤ GALÉRIU ↓</a>
+ </div>
+</section>
+
+<!-- QR KÓD HORE -->
+<section class="section" id="qr">
+ <div class="section-heading">
+  <h2>QR KÓD</h2>
+  <p>Naskenuj QR kód a otvor stránku PYRO ZONE.</p>
+ </div>
+
+ <div class="qr-card">
+  <h3>PYRO ZONE QR</h3>
+
+  <div class="qr-box">
+   <div id="qrcode"></div>
+  </div>
+
+  <div class="qr-buttons">
+   <button class="button" onclick="downloadQR()">
+    STIAHNUŤ QR KÓD
+   </button>
+
+   <button class="button" onclick="sharePage()">
+    ZDIEĽAŤ STRÁNKU
+   </button>
+  </div>
+
+  <p class="qr-note">Naskenuj pomocou fotoaparátu v mobile.</p>
  </div>
 </section>
 
@@ -408,6 +480,26 @@ footer{
  </div>
 </section>
 
+<!-- QR KÓD DOLE -->
+<section class="section">
+ <div class="section-heading">
+  <h2>ZDIEĽAJ PYRO ZONE</h2>
+  <p>Pošli stránku aj svojim známym.</p>
+ </div>
+
+ <div class="qr-card">
+  <div id="qrcodeBottom" class="qr-box"></div>
+  <div class="qr-buttons">
+   <button class="button" onclick="downloadQR()">
+    STIAHNUŤ QR KÓD
+   </button>
+   <button class="button" onclick="sharePage()">
+    ZDIEĽAŤ STRÁNKU
+   </button>
+  </div>
+ </div>
+</section>
+
 <footer>
  <div class="footer-logo">PYRO ZONE</div>
  <p>Moderná fotografická galéria</p>
@@ -420,9 +512,82 @@ footer{
  <img id="lightboxImage" src="" alt="Zväčšená fotografia">
 </div>
 
-<button id="topButton" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Hore</button>
+<button id="topButton" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+ ↑ Hore
+</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
+// SEM VLOŽ AKTUÁLNU ADRESU SVOJEJ STRÁNKY
+const siteURL = "https://pyro-zone.pyro-zone.workers.dev/";
+
+// Vytvorenie QR kódov
+function createQR(elementId){
+ const element=document.getElementById(elementId);
+
+ if(typeof QRCode==="undefined"){
+  element.textContent="QR kód sa nepodarilo načítať.";
+  return;
+ }
+
+ new QRCode(element,{
+  text:siteURL,
+  width:200,
+  height:200,
+  colorDark:"#050817",
+  colorLight:"#ffffff",
+  correctLevel:QRCode.CorrectLevel.H
+ });
+}
+
+createQR("qrcode");
+createQR("qrcodeBottom");
+
+// Stiahnutie QR kódu
+function downloadQR(){
+ const element=document.getElementById("qrcode");
+ const image=element.querySelector("img");
+ const canvas=element.querySelector("canvas");
+
+ let url="";
+
+ if(canvas){
+  url=canvas.toDataURL("image/png");
+ }else if(image){
+  url=image.src;
+ }else{
+  alert("QR kód ešte nie je pripravený.");
+  return;
+ }
+
+ const link=document.createElement("a");
+ link.href=url;
+ link.download="PYRO-ZONE-QR.png";
+ link.click();
+}
+
+// Zdieľanie stránky
+async function sharePage(){
+ try{
+  if(navigator.share){
+   await navigator.share({
+    title:"PYRO ZONE",
+    text:"Pozri si fotografickú galériu PYRO ZONE.",
+    url:siteURL
+   });
+  }else{
+   await navigator.clipboard.writeText(siteURL);
+   alert("Odkaz bol skopírovaný.");
+  }
+ }catch(error){
+  if(error.name!=="AbortError"){
+   alert("Zdieľanie sa nepodarilo.");
+  }
+ }
+}
+
+// Vyhľadávanie fotografií
 const gallery=document.getElementById("gallery");
 const items=[...gallery.querySelectorAll(".photo-item")];
 const search=document.getElementById("search");
@@ -446,6 +611,7 @@ search.addEventListener("input",()=>{
 
 updateCount();
 
+// Zväčšovanie fotografií
 const lightbox=document.getElementById("lightbox");
 const lightboxImage=document.getElementById("lightboxImage");
 
@@ -474,6 +640,7 @@ document.addEventListener("keydown",event=>{
  if(event.key==="Escape") closeLightbox();
 });
 
+// Tlačidlo späť hore
 const topButton=document.getElementById("topButton");
 
 window.addEventListener("scroll",()=>{
