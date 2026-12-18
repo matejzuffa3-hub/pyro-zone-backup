@@ -1,280 +1,60 @@
 
-<!DOCTYPE html>
-<html lang="sk">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#061329">
-<title>PYRO ZONE</title>
-
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  color:#eef6ff;
-  background:linear-gradient(145deg,#020817,#071b38 55%,#020817);
-  font-family:Arial,sans-serif;
-}
-header{
-  position:sticky;top:0;z-index:10;
-  display:flex;justify-content:center;gap:32px;
-  padding:18px 12px;
-  background:rgba(3,12,29,.82);
-  border-bottom:1px solid #168bff66;
-  backdrop-filter:blur(12px);
-}
-header a{color:white;text-decoration:none;font-weight:bold;letter-spacing:2px}
-header a:hover{color:#55caff}
-.hero{
-  min-height:88vh;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;
-  padding:45px 18px;
-}
-.logo{
-  margin:0;font-family:Georgia,serif;
-  font-size:clamp(48px,12vw,90px);
-  letter-spacing:5px;
-  background:linear-gradient(90deg,#ff4bce,#55d9ff,#9d75ff,#ffdf65,#ff4bce);
-  background-size:300%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:rainbow 5s linear infinite,appear 2s ease both;
-  text-shadow:0 0 30px #279dff55;
-}
-@keyframes rainbow{to{background-position:300%}}
-@keyframes appear{
-  from{opacity:0;transform:scale(.88)}
-  to{opacity:1;transform:scale(1)}
-}
-.hero p{color:#c6d9f3;letter-spacing:2px}
-.neon-button{
-  display:inline-block;margin-top:22px;padding:14px 28px;
-  color:white;text-decoration:none;font-weight:bold;
-  border:1px solid #42c5ff;border-radius:30px;
-  background:#087bd533;box-shadow:0 0 20px #168bff66;
-  transition:.25s;
-}
-.neon-button:hover{background:#087bd5;transform:translateY(-2px)}
-.qr-section{text-align:center;margin-top:38px}
-.qr-box{
-  display:inline-block;padding:14px;background:#000;
-  border:1px solid #48baff;border-radius:14px;
-  box-shadow:0 0 22px #168bff55;
-}
-#qrcode,#qrcode-bottom{width:180px;height:180px}
-#qrcode img,#qrcode canvas,
-#qrcode-bottom img,#qrcode-bottom canvas{
-  max-width:100%;height:auto
-}
-.qr-section p{font-size:13px;color:#c5d8ee}
-section.gallery{padding:55px 14px;max-width:850px;margin:auto}
-h2{text-align:center;letter-spacing:4px;color:#8bdcff;margin-bottom:32px}
-
-/* ZMENA: galéria s oddelenými fotografiami */
-.photo-item{margin-bottom:28px;text-align:center}
-.photo{
-  display:block;width:100%;height:auto;margin:0 auto;
-  border:2px solid #168bff;border-radius:12px;
-  box-shadow:0 0 18px #168bff55;
-  cursor:pointer;transition:transform .25s,box-shadow .25s;
-}
-.photo:hover{transform:scale(1.01);box-shadow:0 0 28px #168bff99}
-
-/* ZMENA: jednotný popis fotografií */
-.photo-caption{
-  color:#c6d9f3;
-  font-size:14px;
-  margin:10px 0 0;
-}
-.note{
-  text-align:center;color:#b9cce3;font-size:13px;
-  line-height:1.6;margin:30px 12px
-}
-footer{
-  text-align:center;padding:30px 12px;color:#9eb8d7;
-  border-top:1px solid #168bff55;
-}
-.share{border:0;cursor:pointer}
-#viewer{
-  display:none;position:fixed;inset:0;z-index:30;
-  background:rgba(0,0,0,.94);
-  align-items:center;justify-content:center;
-  padding:55px 12px 20px;
-}
-#viewer img{max-width:100%;max-height:85vh;object-fit:contain}
-#close{
-  position:absolute;right:18px;top:12px;
-  font-size:38px;color:white;background:none;border:0;cursor:pointer
-}
-@media(max-width:500px){
-  header{gap:22px}
-  header a{font-size:13px}
-  section.gallery{padding-left:10px;padding-right:10px}
-}
-</style>
-</head>
-
-<body>
-<header>
-  <a href="#domov">DOMOV</a>
-  <a href="#galeria">GALÉRIA</a>
-</header>
-
-<main>
-<section class="hero" id="domov">
-  <h1 class="logo">PYRO ZONE</h1>
-  <p>Vitaj v PYRO ZONE</p>
-  <a class="neon-button" href="#galeria">Otvoriť galériu</a>
-
-  <div class="qr-section">
-    <p>Naskenuj a navštív PYRO ZONE</p>
-    <div class="qr-box"><div id="qrcode"></div></div>
-    <br>
-    <button class="neon-button" onclick="downloadQR()">Stiahnuť QR kód</button>
-    <br>
-    <button class="neon-button share" onclick="sharePage()">Zdieľať stránku</button>
-  </div>
-</section>
-
-<section class="gallery" id="galeria">
-  <h2>GALÉRIA</h2>
-
-  <!-- ZMENA: fotografie sú v samostatných blokoch -->
-  <div class="photo-item">
-    <img class="photo" src="PHOTO-2026-12-18-12-24-41.jpg" alt="Fotografia 1" onclick="openPhoto(this)">
-    <p class="photo-caption">Fotografia 1</p>
-  </div>
-
-  <div class="photo-item">
-    <img class="photo" src="PHOTO-2026-12-18-12-24-55.jpg" alt="Fotografia 2" onclick="openPhoto(this)">
-    <p class="photo-caption">Fotografia 2</p>
-  </div>
-
-  <div class="photo-item">
-    <img class="photo" src="PHOTO-2026-12-18-12-25-08.jpg" alt="Fotografia 3" onclick="openPhoto(this)">
-    <p class="photo-caption">Fotografia 3</p>
-  </div>
-
-  <div class="photo-item">
-    <img class="photo" src="PHOTO-2026-12-18-12-25-24.jpg" alt="Fotografia 4" onclick="openPhoto(this)">
-    <p class="photo-caption">Fotografia 4</p>
-  </div>
-
-  <div class="photo-item">
-    <img class="photo" src="PHOTO-2026-12-18-12-25-46.jpg" alt="Fotografia 5" onclick="openPhoto(this)">
-    <p class="photo-caption">Fotografia 5</p>
-  </div>
-
-  <div class="photo-item">
-    <img class="photo" src="PHOTO-2026-12-18-12-26-29.jpg" alt="Fotografia 6" onclick="openPhoto(this)">
-    <p class="photo-caption">Fotografia 6</p>
-  </div>
-
-  <div class="photo-item">
-    <img class="photo" src="PHOTO-2026-12-18-12-26-37.jpg" alt="Fotografia 7" onclick="openPhoto(this)">
-    <p class="photo-caption">Fotografia 7</p>
-  </div>
-
-  <div class="photo-item">
-    <img class="photo" src="PHOTO-2026-12-18-12-27-00.jpg" alt="Fotografia 8" onclick="openPhoto(this)">
-    <p class="photo-caption">Fotografia 8</p>
-  </div>
-
-  <div class="photo-item">
-    <img class="photo" src="PHOTO-2026-12-18-12-28-01.jpg" alt="Fotografia 9" onclick="openPhoto(this)">
-    <p class="photo-caption">Fotografia 9</p>
-  </div>
-
-  <div class="photo-item">
-    <img class="photo" src="PHOTO-2026-12-18-12-28-24.jpg" alt="Fotografia 10" onclick="openPhoto(this)">
-    <p class="photo-caption">Fotografia 10</p>
-  </div>
-
-  <div class="photo-item">
-    <img class="photo" src="PHOTO-2026-12-18-12-28-46.jpg" alt="Fotografia 11" onclick="openPhoto(this)">
-    <p class="photo-caption">Fotografia 11</p>
-  </div>
-
-  <div class="photo-item">
-    <img class="photo" src="PHOTO-2026-12-18-12-29-13.jpg" alt="Fotografia 12" onclick="openPhoto(this)">
-    <p class="photo-caption">Fotografia 12</p>
-  </div>
-
-  <p class="note">
-    Fotografie v galérii PYRO ZONE.
-    Pri ohňostrojoch vždy dodržuj bezpečnostné pokyny a miestne pravidlá.
-  </p>
-
-  <div class="qr-section">
-    <p>Naskenuj a navštív PYRO ZONE</p>
-    <div class="qr-box"><div id="qrcode-bottom"></div></div>
-    <br>
-    <button class="neon-button" onclick="downloadQR()">Stiahnuť QR kód</button>
-    <br>
-    <button class="neon-button share" onclick="sharePage()">Zdieľať stránku</button>
-  </div>
-</section>
-</main>
-
-<footer>© PYRO ZONE</footer>
-
-<div id="viewer" onclick="closePhoto()">
-  <button id="close" aria-label="Zavrieť" onclick="closePhoto()">×</button>
-  <img id="largePhoto" alt="Zväčšená fotografia">
+<div class="photo-item">
+  <img class="photo" src="PHOTO-2026-12-18-12-24-41.jpg" alt="Fotografia 1" onclick="openPhoto(this)">
+  <p class="photo-caption">1 hviezdička</p>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
-/* DÔLEŽITÉ: sem vlož aktuálnu adresu svojej stránky */
-const siteURL = "https://pyro-zone.pyro-zone.workers.dev/";
+<div class="photo-item">
+  <img class="photo" src="PHOTO-2026-12-18-12-24-55.jpg" alt="Fotografia 2" onclick="openPhoto(this)">
+  <p class="photo-caption">2,5 hviezdičky</p>
+</div>
 
-if(window.QRCode){
-  const settings={
-    text:siteURL,width:180,height:180,
-    colorDark:"#ffffff",colorLight:"#000000",
-    correctLevel:QRCode.CorrectLevel.H
-  };
-  new QRCode(document.getElementById("qrcode"),settings);
-  new QRCode(document.getElementById("qrcode-bottom"),settings);
-}
+<div class="photo-item">
+  <img class="photo" src="PHOTO-2026-12-18-12-25-08.jpg" alt="Fotografia 3" onclick="openPhoto(this)">
+  <p class="photo-caption">2,5 hviezdičky</p>
+</div>
 
-function downloadQR(){
-  const canvas=document.querySelector("#qrcode canvas");
-  const img=document.querySelector("#qrcode img");
-  let link=document.createElement("a");
-  link.download="pyro-zone-qr.png";
-  if(canvas)link.href=canvas.toDataURL("image/png");
-  else if(img)link.href=img.src;
-  else{
-    alert("QR kód sa ešte načítava. Skús to o chvíľu.");
-    return;
-  }
-  link.click();
-}
+<div class="photo-item">
+  <img class="photo" src="PHOTO-2026-12-18-12-25-24.jpg" alt="Fotografia 4" onclick="openPhoto(this)">
+  <p class="photo-caption">1 hviezdička</p>
+</div>
 
-async function sharePage(){
-  try{
-    if(navigator.share){
-      await navigator.share({title:"PYRO ZONE",url:siteURL});
-    }else if(navigator.clipboard){
-      await navigator.clipboard.writeText(siteURL);
-      alert("Odkaz bol skopírovaný.");
-    }else{
-      prompt("Skopíruj odkaz:",siteURL);
-    }
-  }catch(e){}
-}
+<div class="photo-item">
+  <img class="photo" src="PHOTO-2026-12-18-12-25-46.jpg" alt="Fotografia 5" onclick="openPhoto(this)">
+  <p class="photo-caption">0,5 hviezdičky</p>
+</div>
 
-function openPhoto(photo){
-  document.getElementById("largePhoto").src=photo.src;
-  document.getElementById("viewer").style.display="flex";
-}
-function closePhoto(){
-  document.getElementById("viewer").style.display="none";
-}
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape")closePhoto();
-});
-</script>
-</body>
-</html>
+<div class="photo-item">
+  <img class="photo" src="PHOTO-2026-12-18-12-26-29.jpg" alt="Fotografia 6" onclick="openPhoto(this)">
+  <p class="photo-caption">0,5 hviezdičky</p>
+</div>
+
+<div class="photo-item">
+  <img class="photo" src="PHOTO-2026-12-18-12-26-37.jpg" alt="Fotografia 7" onclick="openPhoto(this)">
+  <p class="photo-caption">0,2 hviezdičky</p>
+</div>
+
+<div class="photo-item">
+  <img class="photo" src="PHOTO-2026-12-18-12-27-00.jpg" alt="Fotografia 8" onclick="openPhoto(this)">
+  <p class="photo-caption">0,5 hviezdičky</p>
+</div>
+
+<div class="photo-item">
+  <img class="photo" src="PHOTO-2026-12-18-12-28-01.jpg" alt="Fotografia 9" onclick="openPhoto(this)">
+  <p class="photo-caption">1 hviezdička</p>
+</div>
+
+<div class="photo-item">
+  <img class="photo" src="PHOTO-2026-12-18-12-28-24.jpg" alt="Fotografia 10" onclick="openPhoto(this)">
+  <p class="photo-caption">0,2 hviezdičky</p>
+</div>
+
+<div class="photo-item">
+  <img class="photo" src="PHOTO-2026-12-18-12-28-46.jpg" alt="Fotografia 11" onclick="openPhoto(this)">
+  <p class="photo-caption">1,5 hviezdičky</p>
+</div>
+
+<div class="photo-item">
+  <img class="photo" src="PHOTO-2026-12-18-12-29-13.jpg" alt="Fotografia 12" onclick="openPhoto(this)">
+  <p class="photo-caption">0,4 hviezdičky</p>
+</div>
