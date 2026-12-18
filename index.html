@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sk">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#061329">
 <title>PYRO ZONE</title>
+
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -12,7 +14,7 @@ body{
   margin:0;
   color:#eef6ff;
   background:linear-gradient(145deg,#020817,#071b38 55%,#020817);
-  font-family:Arial, sans-serif;
+  font-family:Arial,sans-serif;
 }
 header{
   position:sticky;top:0;z-index:10;
@@ -30,8 +32,7 @@ header a:hover{color:#55caff}
   padding:45px 18px;
 }
 .logo{
-  margin:0;
-  font-family:Georgia,serif;
+  margin:0;font-family:Georgia,serif;
   font-size:clamp(48px,12vw,90px);
   letter-spacing:5px;
   background:linear-gradient(90deg,#ff4bce,#55d9ff,#9d75ff,#ffdf65,#ff4bce);
@@ -41,7 +42,10 @@ header a:hover{color:#55caff}
   text-shadow:0 0 30px #279dff55;
 }
 @keyframes rainbow{to{background-position:300%}}
-@keyframes appear{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+@keyframes appear{
+  from{opacity:0;transform:scale(.88)}
+  to{opacity:1;transform:scale(1)}
+}
 .hero p{color:#c6d9f3;letter-spacing:2px}
 .neon-button{
   display:inline-block;margin-top:22px;padding:14px 28px;
@@ -57,26 +61,44 @@ header a:hover{color:#55caff}
   border:1px solid #48baff;border-radius:14px;
   box-shadow:0 0 22px #168bff55;
 }
-#qrcode{width:180px;height:180px}
-#qrcode img,#qrcode canvas{max-width:100%;height:auto}
+#qrcode,#qrcode-bottom{width:180px;height:180px}
+#qrcode img,#qrcode canvas,
+#qrcode-bottom img,#qrcode-bottom canvas{
+  max-width:100%;height:auto
+}
 .qr-section p{font-size:13px;color:#c5d8ee}
 section.gallery{padding:55px 14px;max-width:850px;margin:auto}
 h2{text-align:center;letter-spacing:4px;color:#8bdcff;margin-bottom:32px}
+
+/* ZMENA: galéria s oddelenými fotografiami */
+.photo-item{margin-bottom:28px;text-align:center}
 .photo{
-  display:block;width:100%;height:auto;margin:0 auto 28px;
+  display:block;width:100%;height:auto;margin:0 auto;
   border:2px solid #168bff;border-radius:12px;
   box-shadow:0 0 18px #168bff55;
   cursor:pointer;transition:transform .25s,box-shadow .25s;
 }
 .photo:hover{transform:scale(1.01);box-shadow:0 0 28px #168bff99}
-.note{text-align:center;color:#b9cce3;font-size:13px;line-height:1.6;margin:30px 12px}
+
+/* ZMENA: jednotný popis fotografií */
+.photo-caption{
+  color:#c6d9f3;
+  font-size:14px;
+  margin:10px 0 0;
+}
+.note{
+  text-align:center;color:#b9cce3;font-size:13px;
+  line-height:1.6;margin:30px 12px
+}
 footer{
   text-align:center;padding:30px 12px;color:#9eb8d7;
   border-top:1px solid #168bff55;
 }
+.share{border:0;cursor:pointer}
 #viewer{
   display:none;position:fixed;inset:0;z-index:30;
-  background:rgba(0,0,0,.94);align-items:center;justify-content:center;
+  background:rgba(0,0,0,.94);
+  align-items:center;justify-content:center;
   padding:55px 12px 20px;
 }
 #viewer img{max-width:100%;max-height:85vh;object-fit:contain}
@@ -84,7 +106,6 @@ footer{
   position:absolute;right:18px;top:12px;
   font-size:38px;color:white;background:none;border:0;cursor:pointer
 }
-.share{border:0;cursor:pointer}
 @media(max-width:500px){
   header{gap:22px}
   header a{font-size:13px}
@@ -92,8 +113,8 @@ footer{
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
   <a href="#domov">DOMOV</a>
   <a href="#galeria">GALÉRIA</a>
@@ -118,22 +139,70 @@ footer{
 <section class="gallery" id="galeria">
   <h2>GALÉRIA</h2>
 
-  <img class="photo" src="PHOTO-2026-12-18-12-24-41.jpg" alt="Ilustračná fotografia" onclick="openPhoto(this)">
-  <img class="photo" src="PHOTO-2026-12-18-12-24-55.jpg" alt="Ilustračná fotografia" onclick="openPhoto(this)">
-  <img class="photo" src="PHOTO-2026-12-18-12-25-08.jpg" alt="Ilustračná fotografia" onclick="openPhoto(this)">
-  <img class="photo" src="PHOTO-2026-12-18-12-25-24.jpg" alt="Ilustračná fotografia" onclick="openPhoto(this)">
-  <img class="photo" src="PHOTO-2026-12-18-12-25-46.jpg" alt="Ilustračná fotografia" onclick="openPhoto(this)">
-  <img class="photo" src="PHOTO-2026-12-18-12-26-29.jpg" alt="Ilustračná fotografia" onclick="openPhoto(this)">
-  <img class="photo" src="PHOTO-2026-12-18-12-26-37.jpg" alt="Ilustračná fotografia" onclick="openPhoto(this)">
-  <img class="photo" src="PHOTO-2026-12-18-12-27-00.jpg" alt="Ilustračná fotografia" onclick="openPhoto(this)">
-  <img class="photo" src="PHOTO-2026-12-18-12-28-01.jpg" alt="Ilustračná fotografia" onclick="openPhoto(this)">
-  <img class="photo" src="PHOTO-2026-12-18-12-28-24.jpg" alt="Ilustračná fotografia" onclick="openPhoto(this)">
-  <img class="photo" src="PHOTO-2026-12-18-12-28-46.jpg" alt="Ilustračná fotografia" onclick="openPhoto(this)">
-  <img class="photo" src="PHOTO-2026-12-18-12-29-13.jpg" alt="Ilustračná fotografia" onclick="openPhoto(this)">
+  <!-- ZMENA: fotografie sú v samostatných blokoch -->
+  <div class="photo-item">
+    <img class="photo" src="PHOTO-2026-12-18-12-24-41.jpg" alt="Fotografia 1" onclick="openPhoto(this)">
+    <p class="photo-caption">Fotografia 1</p>
+  </div>
+
+  <div class="photo-item">
+    <img class="photo" src="PHOTO-2026-12-18-12-24-55.jpg" alt="Fotografia 2" onclick="openPhoto(this)">
+    <p class="photo-caption">Fotografia 2</p>
+  </div>
+
+  <div class="photo-item">
+    <img class="photo" src="PHOTO-2026-12-18-12-25-08.jpg" alt="Fotografia 3" onclick="openPhoto(this)">
+    <p class="photo-caption">Fotografia 3</p>
+  </div>
+
+  <div class="photo-item">
+    <img class="photo" src="PHOTO-2026-12-18-12-25-24.jpg" alt="Fotografia 4" onclick="openPhoto(this)">
+    <p class="photo-caption">Fotografia 4</p>
+  </div>
+
+  <div class="photo-item">
+    <img class="photo" src="PHOTO-2026-12-18-12-25-46.jpg" alt="Fotografia 5" onclick="openPhoto(this)">
+    <p class="photo-caption">Fotografia 5</p>
+  </div>
+
+  <div class="photo-item">
+    <img class="photo" src="PHOTO-2026-12-18-12-26-29.jpg" alt="Fotografia 6" onclick="openPhoto(this)">
+    <p class="photo-caption">Fotografia 6</p>
+  </div>
+
+  <div class="photo-item">
+    <img class="photo" src="PHOTO-2026-12-18-12-26-37.jpg" alt="Fotografia 7" onclick="openPhoto(this)">
+    <p class="photo-caption">Fotografia 7</p>
+  </div>
+
+  <div class="photo-item">
+    <img class="photo" src="PHOTO-2026-12-18-12-27-00.jpg" alt="Fotografia 8" onclick="openPhoto(this)">
+    <p class="photo-caption">Fotografia 8</p>
+  </div>
+
+  <div class="photo-item">
+    <img class="photo" src="PHOTO-2026-12-18-12-28-01.jpg" alt="Fotografia 9" onclick="openPhoto(this)">
+    <p class="photo-caption">Fotografia 9</p>
+  </div>
+
+  <div class="photo-item">
+    <img class="photo" src="PHOTO-2026-12-18-12-28-24.jpg" alt="Fotografia 10" onclick="openPhoto(this)">
+    <p class="photo-caption">Fotografia 10</p>
+  </div>
+
+  <div class="photo-item">
+    <img class="photo" src="PHOTO-2026-12-18-12-28-46.jpg" alt="Fotografia 11" onclick="openPhoto(this)">
+    <p class="photo-caption">Fotografia 11</p>
+  </div>
+
+  <div class="photo-item">
+    <img class="photo" src="PHOTO-2026-12-18-12-29-13.jpg" alt="Fotografia 12" onclick="openPhoto(this)">
+    <p class="photo-caption">Fotografia 12</p>
+  </div>
 
   <p class="note">
-    Fotografie sú iba ilustračné. Ohňostroje sleduj z bezpečnej vzdialenosti
-    a vždy dodržuj miestne pravidlá a bezpečnostné pokyny.
+    Fotografie v galérii PYRO ZONE.
+    Pri ohňostrojoch vždy dodržuj bezpečnostné pokyny a miestne pravidlá.
   </p>
 
   <div class="qr-section">
@@ -156,10 +225,11 @@ footer{
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
+/* DÔLEŽITÉ: sem vlož aktuálnu adresu svojej stránky */
 const siteURL = "https://pyro-zone.pyro-zone.workers.dev/";
 
-if (window.QRCode) {
-  const settings = {
+if(window.QRCode){
+  const settings={
     text:siteURL,width:180,height:180,
     colorDark:"#ffffff",colorLight:"#000000",
     correctLevel:QRCode.CorrectLevel.H
@@ -173,9 +243,12 @@ function downloadQR(){
   const img=document.querySelector("#qrcode img");
   let link=document.createElement("a");
   link.download="pyro-zone-qr.png";
-  if(canvas) link.href=canvas.toDataURL("image/png");
-  else if(img) link.href=img.src;
-  else {alert("QR kód sa ešte načítava. Skús to o chvíľu.");return;}
+  if(canvas)link.href=canvas.toDataURL("image/png");
+  else if(img)link.href=img.src;
+  else{
+    alert("QR kód sa ešte načítava. Skús to o chvíľu.");
+    return;
+  }
   link.click();
 }
 
