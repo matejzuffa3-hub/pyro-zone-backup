@@ -1480,7 +1480,17 @@
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
     startParticles();
-  })();
+  })();// AUTOMATICKÉ PRIVÍTANIE ROBOTA
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const greeting =
+      "Ahoj! Vitaj na stránke PYRO ZONE. Ja som tvoj virtuálny robot. Môžeš sa so mnou rozprávať pomocou chatu. Prajem ti príjemnú návštevu!";
+
+    lastBotReply = greeting;
+    robotMessage.textContent = greeting;
+    speakText(greeting);
+  }, 1200);
+});
 
   // HLASOVÉ FUNKCIE SA SPUSTIA AŽ PO STLAČENÍ TLAČIDLA
 </script>
