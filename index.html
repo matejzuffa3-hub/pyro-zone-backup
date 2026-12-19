@@ -2,836 +2,568 @@
 <!DOCTYPE html>
 <html lang="sk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071426">
-  <title>PYRO ZONE</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>PYRO ZONE</title>
 
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;color:#f4f8ff;
+background:radial-gradient(circle at 50% 0%,#163b64 0%,transparent 45%),#071426;
+min-height:100vh;line-height:1.6
+}
+a{color:inherit;text-decoration:none}
+header{
+position:sticky;top:0;z-index:20;
+background:rgba(5,16,31,.94);
+border-bottom:1px solid #24476b;
+backdrop-filter:blur(12px)
+}
+.nav{
+max-width:1150px;margin:auto;padding:15px 20px;
+display:flex;align-items:center;justify-content:space-between;gap:15px
+}
+.logo{color:#63caff;font-size:23px;font-weight:900;letter-spacing:2px}
+.menu{display:flex;gap:20px;flex-wrap:wrap}
+.menu a{font-size:13px;font-weight:bold;color:#dcecff}
+.menu a:hover{color:#63caff}
+main{width:min(1100px,92%);margin:auto}
+.hero{text-align:center;padding:75px 15px 55px}
+.hero h1{
+font-size:clamp(38px,8vw,72px);color:#65caff;
+letter-spacing:5px;text-shadow:0 0 25px #168bdc
+}
+.hero p{max-width:650px;margin:18px auto;color:#c3d5e9}
+.button{
+display:inline-block;padding:12px 22px;margin:8px 4px;
+border:0;border-radius:25px;background:#168bdc;color:white;
+font-weight:bold;cursor:pointer;font-size:14px
+}
+.button:hover{background:#36adff}
+section{scroll-margin-top:85px;margin:35px 0}
+.section-title{text-align:center;color:#69caff;font-size:29px;margin-bottom:22px}
+.gallery-tools{
+display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+margin-bottom:22px;align-items:center
+}
+input,select{
+max-width:100%;padding:12px 15px;border-radius:22px;
+border:1px solid #37618b;background:#10243b;color:white;
+font-size:16px;width:100%
+}
+input::placeholder{color:#a9bfd5}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.photo{
+background:#10243b;border:1px solid #24476b;border-radius:14px;
+overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s
+}
+.photo:hover{transform:translateY(-4px);border-color:#54bdff}
+.photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo p{padding:10px;text-align:center;color:#dcecff;font-size:14px}
+.safety{
+padding:25px;background:#10243b;border:1px solid #37618b;
+border-radius:16px;text-align:center
+}
+.safety p{color:#d6e5f5;max-width:800px;margin:auto}
+.qr-section{
+text-align:center;padding:30px 15px;background:#10243b;
+border:1px solid #24476b;border-radius:16px
+}
+#qrcodeBottom{
+display:inline-block;background:white;padding:12px;border-radius:10px;
+margin:18px auto;min-width:20px;min-height:20px
+}
+#qrcodeBottom img,#qrcodeBottom canvas{
+display:block;max-width:100%;height:auto
+}
+footer{
+text-align:center;padding:30px 15px;margin-top:45px;
+color:#91aac4;border-top:1px solid #24476b;font-size:13px
+}
 
-    html { scroll-behavior: smooth; }
+/* FUTURISTICKÝ ROBOT */
+.robot-widget{
+position:fixed;right:15px;bottom:15px;z-index:50;
+width:min(355px,calc(100vw - 30px))
+}
+.robot-panel{
+background:linear-gradient(145deg,#102b49,#071a30);
+border:1px solid #36baff;border-radius:22px;padding:17px;
+box-shadow:0 0 30px rgba(35,155,255,.3),inset 0 0 20px rgba(40,150,255,.08);
+margin-bottom:10px;max-height:78vh;overflow-y:auto
+}
+.robot-top{display:flex;align-items:center;gap:15px;min-height:125px}
 
-    body {
-      font-family: Arial, sans-serif;
-      color: #f4f8ff;
-      background: radial-gradient(circle at 50% 0%, #163b64 0%, transparent 45%), #071426;
-      min-height: 100vh;
-      line-height: 1.6;
-    }
+/* 3D robot */
+.robot{
+width:112px;height:112px;flex:0 0 112px;
+position:relative;perspective:500px;
+filter:drop-shadow(0 0 12px rgba(0,190,255,.4))
+}
+.robot-head{
+position:absolute;left:13px;top:12px;width:86px;height:72px;
+border-radius:25px 25px 21px 21px;
+background:linear-gradient(145deg,#f5fcff 0%,#9bbbd3 38%,#345d7e 100%);
+border:3px solid #9de3ff;
+box-shadow:inset -7px -8px 12px rgba(0,20,50,.45),
+inset 5px 5px 10px rgba(255,255,255,.8),
+0 0 18px #25baff;
+transform-style:preserve-3d;
+animation:headFloat 3s ease-in-out infinite;
+}
+.robot-head:before{
+content:"";position:absolute;left:50%;top:-12px;
+width:5px;height:13px;background:#62dfff;
+transform:translateX(-50%);border-radius:5px;
+box-shadow:0 0 10px #00c8ff
+}
+.robot-head:after{
+content:"";position:absolute;left:50%;top:-19px;
+width:10px;height:10px;border-radius:50%;
+transform:translateX(-50%);
+background:#00d9ff;box-shadow:0 0 13px #00d9ff;
+animation:antennaGlow 1.5s infinite alternate
+}
+.robot-side{
+position:absolute;top:29px;width:10px;height:31px;
+background:linear-gradient(#7deaff,#17628e);
+border-radius:8px;box-shadow:0 0 9px #00c8ff
+}
+.robot-side.left{left:5px}
+.robot-side.right{right:5px}
+.robot-eye{
+position:absolute;top:25px;width:19px;height:20px;
+border-radius:8px;background:#00eaff;
+box-shadow:0 0 8px #00eaff,0 0 17px #00bfff;
+animation:eyeGlow 2s infinite alternate
+}
+.robot-eye.left{left:15px}
+.robot-eye.right{right:15px}
+.robot-eye:after{
+content:"";position:absolute;inset:4px;
+border-radius:5px;background:#eaffff;
+box-shadow:0 0 5px white
+}
+.robot-mouth{
+position:absolute;bottom:12px;left:50%;
+transform:translateX(-50%);
+width:24px;height:5px;border-radius:5px;
+background:#07334e;box-shadow:0 0 7px #00c8ff;
+transition:height .15s
+}
+.robot-body{
+position:absolute;left:30px;bottom:0;width:52px;height:27px;
+border-radius:13px 13px 8px 8px;
+background:linear-gradient(145deg,#dff8ff,#477b9e);
+border:2px solid #82ddff;
+box-shadow:inset 0 -5px 8px #244b6b,0 0 12px #00aaff;
+text-align:center;color:#07334e;font-size:8px;
+font-weight:bold;line-height:23px
+}
+.robot-body:after{
+content:"";position:absolute;left:50%;top:5px;
+transform:translateX(-50%);width:7px;height:7px;
+border-radius:50%;background:#00eaff;
+box-shadow:0 0 8px #00eaff
+}
+.robot-widget.speaking .robot-mouth{
+height:12px;width:19px;border-radius:50%;
+background:#00dfff;box-shadow:0 0 12px #00dfff
+}
+.robot-widget.speaking .robot-head{
+animation:talkingHead .35s ease-in-out infinite alternate
+}
+@keyframes headFloat{
+0%,100%{transform:translateY(0) rotateY(-5deg)}
+50%{transform:translateY(-5px) rotateY(5deg)}
+}
+@keyframes talkingHead{
+from{transform:translateY(0) rotateY(-3deg)}
+to{transform:translateY(-2px) rotateY(3deg)}
+}
+@keyframes antennaGlow{
+from{opacity:.5;box-shadow:0 0 5px #00d9ff}
+to{opacity:1;box-shadow:0 0 17px #00d9ff}
+}
+@keyframes eyeGlow{
+from{filter:brightness(.8)}
+to{filter:brightness(1.4)}
+}
+.robot-title{color:#69caff;font-weight:bold;font-size:16px}
+.robot-subtitle{color:#b5d7f3;font-size:11px}
+.robot-message{font-size:13px;color:#e1efff;margin:12px 0}
+.robot-panel label{
+display:block;font-size:12px;color:#cce5ff;margin-top:10px
+}
+.robot-controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.robot-controls button,.robot-toggle{
+border:0;border-radius:20px;background:#168bdc;color:white;
+padding:9px 12px;font-weight:bold;cursor:pointer;font-size:12px
+}
+.robot-controls button:hover,.robot-toggle:hover{background:#36adff}
+.robot-toggle{
+display:block;margin-left:auto;box-shadow:0 0 15px #168bdc
+}
+.robot-widget.collapsed .robot-panel{display:none}
+.robot-widget.collapsed .robot-toggle{
+width:62px;height:62px;border-radius:50%;font-size:25px
+}
+.robot-note{color:#9fbad5;font-size:11px;margin-top:9px}
+.robot-panel select{margin-top:5px}
 
-    a { color: inherit; text-decoration: none; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(5,16,31,.94);
-      border-bottom: 1px solid #24476b;
-      backdrop-filter: blur(12px);
-    }
-
-    .nav {
-      max-width: 1150px;
-      margin: auto;
-      padding: 15px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-    }
-
-    .logo {
-      color: #63caff;
-      font-size: 23px;
-      font-weight: 900;
-      letter-spacing: 2px;
-    }
-
-    .menu { display: flex; gap: 20px; flex-wrap: wrap; }
-    .menu a { font-size: 13px; font-weight: bold; color: #dcecff; }
-    .menu a:hover { color: #63caff; }
-
-    main { width: min(1100px, 92%); margin: auto; }
-
-    .hero { text-align: center; padding: 75px 15px 55px; }
-
-    .hero h1 {
-      font-size: clamp(38px, 8vw, 72px);
-      color: #65caff;
-      letter-spacing: 5px;
-      text-shadow: 0 0 25px #168bdc;
-    }
-
-    .hero p { max-width: 650px; margin: 18px auto; color: #c3d5e9; }
-
-    .button {
-      display: inline-block;
-      padding: 12px 22px;
-      margin: 8px 4px;
-      border: 0;
-      border-radius: 25px;
-      background: #168bdc;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    .button:hover { background: #36adff; }
-
-    section { scroll-margin-top: 85px; margin: 35px 0; }
-
-    .section-title {
-      text-align: center;
-      color: #69caff;
-      font-size: 29px;
-      margin-bottom: 22px;
-    }
-
-    .gallery-tools {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-      align-items: center;
-    }
-
-    input, select {
-      max-width: 100%;
-      padding: 12px 15px;
-      border-radius: 22px;
-      border: 1px solid #37618b;
-      background: #10243b;
-      color: white;
-      font-size: 16px;
-      width: 100%;
-    }
-
-    input::placeholder { color: #a9bfd5; }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 17px;
-    }
-
-    .photo {
-      background: #10243b;
-      border: 1px solid #24476b;
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform .2s, border-color .2s;
-    }
-
-    .photo:hover { transform: translateY(-4px); border-color: #54bdff; }
-
-    .photo img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-    }
-
-    .photo p {
-      padding: 10px;
-      text-align: center;
-      color: #dcecff;
-      font-size: 14px;
-    }
-
-    .safety {
-      padding: 25px;
-      background: #10243b;
-      border: 1px solid #37618b;
-      border-radius: 16px;
-      text-align: center;
-    }
-
-    .safety p { color: #d6e5f5; max-width: 800px; margin: auto; }
-
-    .qr-section {
-      text-align: center;
-      padding: 30px 15px;
-      background: #10243b;
-      border: 1px solid #24476b;
-      border-radius: 16px;
-    }
-
-    #qrcodeBottom {
-      display: inline-block;
-      background: white;
-      padding: 12px;
-      border-radius: 10px;
-      margin: 18px auto;
-      min-width: 20px;
-      min-height: 20px;
-    }
-
-    #qrcodeBottom img, #qrcodeBottom canvas {
-      display: block;
-      max-width: 100%;
-      height: auto;
-    }
-
-    footer {
-      text-align: center;
-      padding: 30px 15px;
-      margin-top: 45px;
-      color: #91aac4;
-      border-top: 1px solid #24476b;
-      font-size: 13px;
-    }
-
-    /* Robot */
-    .robot-widget {
-      position: fixed;
-      right: 15px;
-      bottom: 15px;
-      z-index: 50;
-      width: min(340px, calc(100vw - 30px));
-    }
-
-    .robot-panel {
-      background: #102b49;
-      border: 1px solid #4bbaff;
-      border-radius: 18px;
-      padding: 15px;
-      box-shadow: 0 0 25px rgba(35,155,255,.25);
-      margin-bottom: 10px;
-      max-height: 75vh;
-      overflow-y: auto;
-    }
-
-    .robot-top { display: flex; align-items: center; gap: 12px; }
-
-    .robot {
-      width: 70px;
-      height: 65px;
-      flex: 0 0 70px;
-      position: relative;
-    }
-
-    .robot-head {
-      position: absolute;
-      left: 7px;
-      top: 3px;
-      width: 56px;
-      height: 45px;
-      border-radius: 17px;
-      background: linear-gradient(145deg,#f3fbff,#8ca9c1);
-      border: 3px solid #c9e8ff;
-      box-shadow: 0 0 12px #42b9ff;
-      transition: .2s;
-    }
-
-    .robot-eye {
-      position: absolute;
-      top: 17px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #00c8ff;
-      box-shadow: 0 0 10px #00c8ff;
-    }
-
-    .robot-eye.left { left: 12px; }
-    .robot-eye.right { right: 12px; }
-
-    .robot-mouth {
-      position: absolute;
-      bottom: 7px;
-      left: 20px;
-      width: 11px;
-      height: 4px;
-      border-radius: 5px;
-      background: #315a7b;
-    }
-
-    .robot-body {
-      position: absolute;
-      width: 39px;
-      height: 17px;
-      left: 16px;
-      bottom: 0;
-      border-radius: 8px 8px 5px 5px;
-      background: linear-gradient(90deg,#829db5,#e8f7ff);
-      text-align: center;
-      color: #17456c;
-      font-size: 7px;
-      font-weight: bold;
-      line-height: 17px;
-    }
-
-    /* Vzhľad robota */
-    .robot-widget.cute .robot-head { border-radius: 23px; background: linear-gradient(145deg,#fff1fb,#c6a9dc); }
-    .robot-widget.cute .robot-eye { width: 11px; height: 11px; background: #ff72d2; box-shadow: 0 0 10px #ff72d2; }
-    .robot-widget.cute .robot-body { background: linear-gradient(90deg,#c59bdf,#ffe5fa); }
-
-    .robot-widget.professional .robot-head { border-radius: 8px; background: linear-gradient(145deg,#e1e9f1,#748ca5); }
-    .robot-widget.professional .robot-eye { background: #76ffb5; box-shadow: 0 0 8px #76ffb5; }
-    .robot-widget.professional .robot-body { background: linear-gradient(90deg,#536c87,#d5e1ee); }
-
-    .robot-title { color: #69caff; font-weight: bold; font-size: 16px; }
-    .robot-message { font-size: 13px; color: #e1efff; margin: 12px 0; }
-
-    .robot-panel label {
-      display: block;
-      font-size: 12px;
-      color: #cce5ff;
-      margin-top: 10px;
-    }
-
-    .robot-controls { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
-
-    .robot-controls button, .robot-toggle {
-      border: 0;
-      border-radius: 20px;
-      background: #168bdc;
-      color: white;
-      padding: 9px 12px;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 12px;
-    }
-
-    .robot-toggle {
-      display: block;
-      margin-left: auto;
-      box-shadow: 0 0 15px #168bdc;
-    }
-
-    .robot-widget.collapsed .robot-panel { display: none; }
-
-    .robot-widget.collapsed .robot-toggle {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      font-size: 23px;
-    }
-
-    .robot-note { color: #9fbad5; font-size: 11px; margin-top: 9px; }
-
-    /* Lightbox */
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(0,0,0,.94);
-      align-items: center;
-      justify-content: center;
-      padding: 15px;
-    }
-
-    .lightbox.open { display: flex; }
-
-    .lightbox-content { width: min(900px,100%); text-align: center; }
-
-    .lightbox img {
-      max-width: 100%;
-      max-height: 75vh;
-      object-fit: contain;
-      border-radius: 10px;
-    }
-
-    .lightbox button {
-      background: #168bdc;
-      color: white;
-      border: 0;
-      border-radius: 20px;
-      padding: 10px 15px;
-      margin: 8px;
-      cursor: pointer;
-      font-size: 15px;
-    }
-
-    .lightbox-close { position: absolute; top: 15px; right: 15px; }
-    #photoCounter { color: white; margin: 10px; }
-
-    #topButton {
-      position: fixed;
-      bottom: 18px;
-      left: 15px;
-      z-index: 30;
-      border: 0;
-      border-radius: 50%;
-      width: 44px;
-      height: 44px;
-      background: #168bdc;
-      color: white;
-      font-size: 22px;
-      cursor: pointer;
-    }
-
-    @media (max-width:750px) {
-      .gallery { grid-template-columns: repeat(2,1fr); }
-      .nav { flex-direction: column; }
-      .menu { justify-content: center; gap: 15px; }
-      .hero { padding-top: 48px; }
-    }
-
-    @media (max-width:420px) {
-      .gallery { grid-template-columns: 1fr; }
-      .menu a { font-size: 12px; }
-      .section-title { font-size: 25px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition: none !important; }
-    }
-  </style>
+/* Lightbox */
+.lightbox{
+display:none;position:fixed;inset:0;z-index:100;
+background:rgba(0,0,0,.94);align-items:center;
+justify-content:center;padding:15px
+}
+.lightbox.open{display:flex}
+.lightbox-content{width:min(900px,100%);text-align:center}
+.lightbox img{
+max-width:100%;max-height:75vh;object-fit:contain;border-radius:10px
+}
+.lightbox button{
+background:#168bdc;color:white;border:0;border-radius:20px;
+padding:10px 15px;margin:8px;cursor:pointer;font-size:15px
+}
+.lightbox-close{position:absolute;top:15px;right:15px}
+#photoCounter{color:white;margin:10px}
+#topButton{
+position:fixed;bottom:18px;left:15px;z-index:30;
+border:0;border-radius:50%;width:44px;height:44px;
+background:#168bdc;color:white;font-size:22px;cursor:pointer
+}
+@media(max-width:750px){
+.gallery{grid-template-columns:repeat(2,1fr)}
+.nav{flex-direction:column}
+.menu{justify-content:center;gap:15px}
+.hero{padding-top:48px}
+}
+@media(max-width:420px){
+.gallery{grid-template-columns:1fr}
+.menu a{font-size:12px}
+.section-title{font-size:25px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 
 <body>
-
 <header>
-  <nav class="nav">
-    <a class="logo" href="#domov">PYRO ZONE</a>
-    <div class="menu">
-      <a href="#domov">DOMOV</a>
-      <a href="#galeria">GALÉRIA</a>
-      <a href="#bezpecnost">BEZPEČNOSŤ</a>
-    </div>
-  </nav>
+<nav class="nav">
+<a class="logo" href="#domov">PYRO ZONE</a>
+<div class="menu">
+<a href="#domov">DOMOV</a>
+<a href="#galeria">GALÉRIA</a>
+<a href="#bezpecnost">BEZPEČNOSŤ</a>
+</div>
+</nav>
 </header>
 
 <main>
+<section class="hero" id="domov">
+<h1>PYRO ZONE</h1>
+<p>Vitaj na stránke PYRO ZONE. Pozri si fotografickú galériu
+a nezabúdaj, že bezpečnosť je vždy na prvom mieste.</p>
+<a class="button" href="#galeria">OTVORIŤ GALÉRIU</a>
+</section>
 
-  <section class="hero" id="domov">
-    <h1>PYRO ZONE</h1>
-    <p>
-      Vitaj na stránke PYRO ZONE. Pozri si fotografickú galériu
-      a nezabúdaj, že bezpečnosť je vždy na prvom mieste.
-    </p>
-    <a class="button" href="#galeria">OTVORIŤ GALÉRIU</a>
-  </section>
+<section id="galeria">
+<h2 class="section-title">FOTOGALÉRIA</h2>
+<div class="gallery-tools">
+<input type="search" id="searchInput"
+placeholder="Hľadať fotografiu..." aria-label="Hľadať fotografiu">
+<span id="photoCount">12 fotografií</span>
+</div>
 
-  <section id="galeria">
-    <h2 class="section-title">FOTOGALÉRIA</h2>
+<div class="gallery" id="gallery">
+<div class="photo"><img src="PHOTO-2026-12-18-12-24-41.jpg" alt="Fotografia 1" loading="lazy"><p>Fotografia 1</p></div>
+<div class="photo"><img src="PHOTO-2026-12-18-12-24-55.jpg" alt="Fotografia 2" loading="lazy"><p>Fotografia 2</p></div>
+<div class="photo"><img src="PHOTO-2026-12-18-12-25-08.jpg" alt="Fotografia 3" loading="lazy"><p>Fotografia 3</p></div>
+<div class="photo"><img src="PHOTO-2026-12-18-12-25-24.jpg" alt="Fotografia 4" loading="lazy"><p>Fotografia 4</p></div>
+<div class="photo"><img src="PHOTO-2026-12-18-12-25-46.jpg" alt="Fotografia 5" loading="lazy"><p>Fotografia 5</p></div>
+<div class="photo"><img src="PHOTO-2026-12-18-12-26-29.jpg" alt="Fotografia 6" loading="lazy"><p>Fotografia 6</p></div>
+<div class="photo"><img src="PHOTO-2026-12-18-12-26-37.jpg" alt="Fotografia 7" loading="lazy"><p>Fotografia 7</p></div>
+<div class="photo"><img src="PHOTO-2026-12-18-12-27-00.jpg" alt="Fotografia 8" loading="lazy"><p>Fotografia 8</p></div>
+<div class="photo"><img src="PHOTO-2026-12-18-12-28-01.jpg" alt="Fotografia 9" loading="lazy"><p>Fotografia 9</p></div>
+<div class="photo"><img src="PHOTO-2026-12-18-12-28-24.jpg" alt="Fotografia 10" loading="lazy"><p>Fotografia 10</p></div>
+<div class="photo"><img src="PHOTO-2026-12-18-12-28-46.jpg" alt="Fotografia 11" loading="lazy"><p>Fotografia 11</p></div>
+<div class="photo"><img src="PHOTO-2026-12-18-12-29-13.jpg" alt="Fotografia 12" loading="lazy"><p>Fotografia 12</p></div>
+</div>
+</section>
 
-    <div class="gallery-tools">
-      <input type="search" id="searchInput"
-        placeholder="Hľadať fotografiu..."
-        aria-label="Hľadať fotografiu">
-      <span id="photoCount">12 fotografií</span>
-    </div>
+<section id="bezpecnost">
+<h2 class="section-title">BEZPEČNOSŤ</h2>
+<div class="safety">
+<p>Bezpečnosť je vždy prvá. Pyrotechnika môže spôsobiť vážne
+zranenia a požiare. Tento web neslúži na predaj ani objednávanie
+pyrotechniky. Sleduj iba profesionálne organizované predstavenia,
+rešpektuj miestne pravidlá a pokyny zodpovedných dospelých.
+Nikdy nemanipuluj s pyrotechnickými výrobkami.</p>
+</div>
+</section>
 
-    <div class="gallery" id="gallery">
-      <div class="photo"><img src="PHOTO-2026-12-18-12-24-41.jpg" alt="Fotografia 1" loading="lazy"><p>Fotografia 1</p></div>
-      <div class="photo"><img src="PHOTO-2026-12-18-12-24-55.jpg" alt="Fotografia 2" loading="lazy"><p>Fotografia 2</p></div>
-      <div class="photo"><img src="PHOTO-2026-12-18-12-25-08.jpg" alt="Fotografia 3" loading="lazy"><p>Fotografia 3</p></div>
-      <div class="photo"><img src="PHOTO-2026-12-18-12-25-24.jpg" alt="Fotografia 4" loading="lazy"><p>Fotografia 4</p></div>
-      <div class="photo"><img src="PHOTO-2026-12-18-12-25-46.jpg" alt="Fotografia 5" loading="lazy"><p>Fotografia 5</p></div>
-      <div class="photo"><img src="PHOTO-2026-12-18-12-26-29.jpg" alt="Fotografia 6" loading="lazy"><p>Fotografia 6</p></div>
-      <div class="photo"><img src="PHOTO-2026-12-18-12-26-37.jpg" alt="Fotografia 7" loading="lazy"><p>Fotografia 7</p></div>
-      <div class="photo"><img src="PHOTO-2026-12-18-12-27-00.jpg" alt="Fotografia 8" loading="lazy"><p>Fotografia 8</p></div>
-      <div class="photo"><img src="PHOTO-2026-12-18-12-28-01.jpg" alt="Fotografia 9" loading="lazy"><p>Fotografia 9</p></div>
-      <div class="photo"><img src="PHOTO-2026-12-18-12-28-24.jpg" alt="Fotografia 10" loading="lazy"><p>Fotografia 10</p></div>
-      <div class="photo"><img src="PHOTO-2026-12-18-12-28-46.jpg" alt="Fotografia 11" loading="lazy"><p>Fotografia 11</p></div>
-      <div class="photo"><img src="PHOTO-2026-12-18-12-29-13.jpg" alt="Fotografia 12" loading="lazy"><p>Fotografia 12</p></div>
-    </div>
-  </section>
-
-  <section id="bezpecnost">
-    <h2 class="section-title">BEZPEČNOSŤ</h2>
-    <div class="safety">
-      <p>
-        Bezpečnosť je vždy prvá. Pyrotechnika môže spôsobiť vážne
-        zranenia a požiare. Tento web neslúži na predaj ani
-        objednávanie pyrotechniky. Sleduj iba profesionálne
-        organizované predstavenia, rešpektuj miestne pravidlá
-        a pokyny zodpovedných dospelých. Nikdy nemanipuluj
-        s pyrotechnickými výrobkami.
-      </p>
-    </div>
-  </section>
-
-  <section class="qr-section" id="qr">
-    <h2 class="section-title">QR KÓD STRÁNKY</h2>
-    <p>Naskenuj QR kód a otvor stránku PYRO ZONE.</p>
-    <div id="qrcodeBottom" aria-label="QR kód stránky"></div>
-    <div>
-      <button class="button" onclick="downloadQR()">STIAHNUŤ QR KÓD</button>
-      <button class="button" onclick="sharePage()">ZDIEĽAŤ STRÁNKU</button>
-    </div>
-  </section>
-
+<section class="qr-section" id="qr">
+<h2 class="section-title">QR KÓD STRÁNKY</h2>
+<p>Naskenuj QR kód a otvor stránku PYRO ZONE.</p>
+<div id="qrcodeBottom" aria-label="QR kód stránky"></div>
+<div>
+<button class="button" onclick="downloadQR()">STIAHNUŤ QR KÓD</button>
+<button class="button" onclick="sharePage()">ZDIEĽAŤ STRÁNKU</button>
+</div>
+</section>
 </main>
 
 <footer>
-  <p>© 2026 PYRO ZONE</p>
-  <p>Fotografická galéria • Bezpečnosť na prvom mieste</p>
+<p>© 2026 PYRO ZONE</p>
+<p>Fotografická galéria • Bezpečnosť na prvom mieste</p>
 </footer>
 
-<button id="topButton"
-  onclick="window.scrollTo({top:0,behavior:'smooth'})"
-  aria-label="Späť hore">↑</button>
+<button id="topButton" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+aria-label="Späť hore">↑</button>
 
-<!-- Robot -->
+<!-- NOVÝ 3D ROBOT -->
 <div class="robot-widget" id="robotWidget">
-  <div class="robot-panel">
+<div class="robot-panel">
+<div class="robot-top">
+<div class="robot" aria-hidden="true">
+<div class="robot-head">
+<span class="robot-side left"></span>
+<span class="robot-side right"></span>
+<span class="robot-eye left"></span>
+<span class="robot-eye right"></span>
+<span class="robot-mouth"></span>
+</div>
+<div class="robot-body">PYRO</div>
+</div>
+<div>
+<div class="robot-title">PYRO ROBOT</div>
+<div class="robot-subtitle">FUTURISTICKÝ SPRIEVODCA</div>
+</div>
+</div>
 
-    <div class="robot-top">
-      <div class="robot" aria-hidden="true">
-        <div class="robot-head">
-          <span class="robot-eye left"></span>
-          <span class="robot-eye right"></span>
-          <span class="robot-mouth"></span>
-        </div>
-        <div class="robot-body">PYRO</div>
-      </div>
+<p class="robot-message" id="robotMessage">
+Ahoj! Vitaj na stránke PYRO ZONE. Môžeš si prezrieť našu
+fotografickú galériu. Nezabúdaj na bezpečnosť!
+</p>
 
-      <div>
-        <div class="robot-title">PYRO ROBOT</div>
-        <small>Virtuálny sprievodca</small>
-      </div>
-    </div>
+<label for="robotVoice">Štýl hlasu:</label>
+<select id="robotVoice">
+<option value="male">Mužský štýl</option>
+<option value="female">Ženský štýl</option>
+<option value="robot">Robotický štýl</option>
+<option value="calm">Pokojný štýl</option>
+</select>
 
-    <p class="robot-message" id="robotMessage">
-      Ahoj! Vitaj na stránke PYRO ZONE. Môžeš si prezrieť našu
-      fotografickú galériu. Nezabúdaj na bezpečnosť!
-    </p>
+<div class="robot-controls">
+<button onclick="testVoice()">Vyskúšať hlas</button>
+<button onclick="saveRobotSettings()">Uložiť nastavenia</button>
+<button onclick="speakWelcome()">Privítanie</button>
+<button onclick="stopSpeech()">Vypnúť hlas</button>
+</div>
 
-    <label for="visitorAge">Vek (nepovinné):</label>
-    <input id="visitorAge" type="number" min="1" max="120"
-      placeholder="Zadaj vek alebo preskoč">
+<p class="robot-note">
+Dostupné hlasy závisia od zariadenia a prehliadača.
+Nastavenia hlasu sa ukladajú v tomto prehliadači.
+</p>
+</div>
 
-    <div class="robot-controls">
-      <button onclick="saveAge()">Potvrdiť vek</button>
-      <button onclick="clearAge()">Vymazať vek</button>
-    </div>
-
-    <label for="robotAppearance">Vzhľad robota:</label>
-    <select id="robotAppearance">
-      <option value="futuristic">Futuristický</option>
-      <option value="cute">Roztomilý</option>
-      <option value="professional">Profesionálny</option>
-    </select>
-
-    <label for="robotVoice">Štýl hlasu:</label>
-    <select id="robotVoice">
-      <option value="male">Mužský štýl</option>
-      <option value="female">Ženský štýl</option>
-      <option value="robot">Robotický štýl</option>
-      <option value="calm">Pokojný štýl</option>
-    </select>
-
-    <div class="robot-controls">
-      <button onclick="testVoice()">Vyskúšať hlas</button>
-      <button onclick="saveRobotSettings()">Uložiť nastavenia</button>
-      <button onclick="speakWelcome()">Privítanie</button>
-      <button onclick="stopSpeech()">Vypnúť hlas</button>
-    </div>
-
-    <p class="robot-note">
-      Dostupné hlasy závisia od zariadenia a prehliadača.
-      Nastavenia robota sa ukladajú v tomto prehliadači.
-    </p>
-  </div>
-
-  <button class="robot-toggle" onclick="toggleRobot()"
-    aria-label="Otvoriť alebo zavrieť robota">🤖</button>
+<button class="robot-toggle" onclick="toggleRobot()"
+aria-label="Otvoriť alebo zavrieť robota">🤖</button>
 </div>
 
 <!-- Zväčšenie fotografií -->
 <div class="lightbox" id="lightbox" role="dialog"
-  aria-modal="true" aria-label="Zväčšená fotografia">
-
-  <button class="lightbox-close" onclick="closeLightbox()">ZAVRIEŤ ✕</button>
-
-  <div class="lightbox-content">
-    <img id="lightboxImage" src="" alt="Zväčšená fotografia">
-    <p id="photoCounter"></p>
-    <button onclick="previousPhoto()">← PREDCHÁDZAJÚCA</button>
-    <button onclick="nextPhoto()">ĎALŠIA →</button>
-  </div>
+aria-modal="true" aria-label="Zväčšená fotografia">
+<button class="lightbox-close" onclick="closeLightbox()">ZAVRIEŤ ✕</button>
+<div class="lightbox-content">
+<img id="lightboxImage" src="" alt="Zväčšená fotografia">
+<p id="photoCounter"></p>
+<button onclick="previousPhoto()">← PREDCHÁDZAJÚCA</button>
+<button onclick="nextPhoto()">ĎALŠIA →</button>
+</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
 <script>
-  // Ak má tvoj Worker inú adresu, zmeň ju tu.
-  const siteURL = "https://pyro-zone.pyro-zone.workers.dev/";
+const siteURL="https://pyro-zone.pyro-zone.workers.dev/";
 
-  // QR kód
-  const qrContainer = document.getElementById("qrcodeBottom");
+/* QR kód */
+const qrContainer=document.getElementById("qrcodeBottom");
+if(typeof QRCode!=="undefined"){
+new QRCode(qrContainer,{
+text:siteURL,width:180,height:180,
+correctLevel:QRCode.CorrectLevel.H
+});
+}else{
+qrContainer.textContent="QR kód sa nepodarilo načítať.";
+}
 
-  if (typeof QRCode !== "undefined") {
-    new QRCode(qrContainer, {
-      text: siteURL,
-      width: 180,
-      height: 180,
-      correctLevel: QRCode.CorrectLevel.H
-    });
-  } else {
-    qrContainer.textContent = "QR kód sa nepodarilo načítať.";
-  }
+function downloadQR(){
+const canvas=qrContainer.querySelector("canvas");
+const img=qrContainer.querySelector("img");
+let imageURL="";
+if(canvas)imageURL=canvas.toDataURL("image/png");
+else if(img)imageURL=img.src;
+if(!imageURL){alert("QR kód zatiaľ nie je pripravený.");return;}
+const link=document.createElement("a");
+link.href=imageURL;link.download="pyro-zone-qr.png";link.click();
+}
 
-  function downloadQR() {
-    const canvas = qrContainer.querySelector("canvas");
-    const img = qrContainer.querySelector("img");
-    let imageURL = "";
+async function sharePage(){
+if(navigator.share){
+try{
+await navigator.share({
+title:"PYRO ZONE",
+text:"Pozri si stránku PYRO ZONE",
+url:siteURL
+});
+}catch(error){}
+}else if(navigator.clipboard){
+try{
+await navigator.clipboard.writeText(siteURL);
+alert("Odkaz bol skopírovaný.");
+}catch(error){prompt("Skopíruj odkaz:",siteURL);}
+}else{
+prompt("Skopíruj odkaz:",siteURL);
+}
+}
 
-    if (canvas) imageURL = canvas.toDataURL("image/png");
-    else if (img) imageURL = img.src;
+/* Vyhľadávanie */
+const searchInput=document.getElementById("searchInput");
+const photoCards=[...document.querySelectorAll(".photo")];
 
-    if (!imageURL) {
-      alert("QR kód zatiaľ nie je pripravený.");
-      return;
-    }
+searchInput.addEventListener("input",()=>{
+const query=searchInput.value.toLowerCase();
+let visible=0;
+photoCards.forEach(card=>{
+const match=card.textContent.toLowerCase().includes(query);
+card.style.display=match?"":"none";
+if(match)visible++;
+});
+document.getElementById("photoCount").textContent=
+visible+(visible===1?" fotografia":" fotografií");
+});
 
-    const link = document.createElement("a");
-    link.href = imageURL;
-    link.download = "pyro-zone-qr.png";
-    link.click();
-  }
+/* Lightbox */
+const photos=[...document.querySelectorAll(".photo img")];
+const lightbox=document.getElementById("lightbox");
+const lightboxImage=document.getElementById("lightboxImage");
+let currentPhoto=0;
 
-  async function sharePage() {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: "PYRO ZONE",
-          text: "Pozri si stránku PYRO ZONE",
-          url: siteURL
-        });
-      } catch (error) {}
-    } else if (navigator.clipboard) {
-      try {
-        await navigator.clipboard.writeText(siteURL);
-        alert("Odkaz bol skopírovaný.");
-      } catch (error) {
-        prompt("Skopíruj odkaz:", siteURL);
-      }
-    } else {
-      prompt("Skopíruj odkaz:", siteURL);
-    }
-  }
+photos.forEach((photo,index)=>{
+photo.addEventListener("click",()=>{
+currentPhoto=index;
+showPhoto();
+lightbox.classList.add("open");
+});
+});
 
-  // Vyhľadávanie
-  const searchInput = document.getElementById("searchInput");
-  const photoCards = [...document.querySelectorAll(".photo")];
+function showPhoto(){
+lightboxImage.src=photos[currentPhoto].src;
+lightboxImage.alt=photos[currentPhoto].alt;
+document.getElementById("photoCounter").textContent=
+(currentPhoto+1)+" / "+photos.length;
+}
+function nextPhoto(){
+currentPhoto=(currentPhoto+1)%photos.length;showPhoto();
+}
+function previousPhoto(){
+currentPhoto=(currentPhoto-1+photos.length)%photos.length;showPhoto();
+}
+function closeLightbox(){lightbox.classList.remove("open");}
+lightbox.addEventListener("click",event=>{
+if(event.target===lightbox)closeLightbox();
+});
+document.addEventListener("keydown",event=>{
+if(!lightbox.classList.contains("open"))return;
+if(event.key==="Escape")closeLightbox();
+if(event.key==="ArrowRight")nextPhoto();
+if(event.key==="ArrowLeft")previousPhoto();
+});
 
-  searchInput.addEventListener("input", () => {
-    const query = searchInput.value.toLowerCase();
-    let visible = 0;
+/* Robot a hlas */
+const robotWidget=document.getElementById("robotWidget");
+const robotMessage=document.getElementById("robotMessage");
+const robotVoice=document.getElementById("robotVoice");
 
-    photoCards.forEach(card => {
-      const match = card.textContent.toLowerCase().includes(query);
-      card.style.display = match ? "" : "none";
-      if (match) visible++;
-    });
+function toggleRobot(){
+robotWidget.classList.toggle("collapsed");
+}
 
-    document.getElementById("photoCount").textContent =
-      visible + (visible === 1 ? " fotografia" : " fotografií");
-  });
+const welcomeText=
+"Ahoj! Vitaj na stránke PYRO ZONE. "+
+"Pozri si našu fotografickú galériu. "+
+"Bezpečnosť je vždy na prvom mieste.";
 
-  // Lightbox
-  const photos = [...document.querySelectorAll(".photo img")];
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImage = document.getElementById("lightboxImage");
-  let currentPhoto = 0;
+function speakText(text){
+if(!("speechSynthesis" in window)){
+robotMessage.textContent="Tento prehliadač nepodporuje hlasové privítanie.";
+return;
+}
 
-  photos.forEach((photo, index) => {
-    photo.addEventListener("click", () => {
-      currentPhoto = index;
-      showPhoto();
-      lightbox.classList.add("open");
-    });
-  });
+window.speechSynthesis.cancel();
+const speech=new SpeechSynthesisUtterance(text);
+speech.lang="sk-SK";
 
-  function showPhoto() {
-    lightboxImage.src = photos[currentPhoto].src;
-    lightboxImage.alt = photos[currentPhoto].alt;
-    document.getElementById("photoCounter").textContent =
-      (currentPhoto + 1) + " / " + photos.length;
-  }
+const style=robotVoice.value;
+if(style==="male"){
+speech.pitch=0.8;speech.rate=0.95;
+}else if(style==="female"){
+speech.pitch=1.15;speech.rate=1;
+}else if(style==="robot"){
+speech.pitch=0.7;speech.rate=0.88;
+}else{
+speech.pitch=1;speech.rate=0.82;
+}
 
-  function nextPhoto() {
-    currentPhoto = (currentPhoto + 1) % photos.length;
-    showPhoto();
-  }
+speech.onstart=()=>{
+robotWidget.classList.add("speaking");
+};
+speech.onend=()=>{
+robotWidget.classList.remove("speaking");
+};
+speech.onerror=()=>{
+robotWidget.classList.remove("speaking");
+};
 
-  function previousPhoto() {
-    currentPhoto = (currentPhoto - 1 + photos.length) % photos.length;
-    showPhoto();
-  }
+window.speechSynthesis.speak(speech);
+}
 
-  function closeLightbox() {
-    lightbox.classList.remove("open");
-  }
+function speakWelcome(){speakText(welcomeText);}
+function testVoice(){
+speakText("Ahoj! Toto je skúška hlasu robota PYRO ZONE.");
+}
+function stopSpeech(){
+if("speechSynthesis" in window)window.speechSynthesis.cancel();
+robotWidget.classList.remove("speaking");
+}
 
-  lightbox.addEventListener("click", event => {
-    if (event.target === lightbox) closeLightbox();
-  });
+/* Uloženie nastavenia hlasu */
+function saveRobotSettings(){
+try{
+localStorage.setItem("pyroRobotVoice",robotVoice.value);
+robotMessage.textContent="Nastavenie hlasu bolo uložené!";
+}catch(error){
+robotMessage.textContent="Prehliadač neumožnil uložiť nastavenie.";
+}
+}
 
-  document.addEventListener("keydown", event => {
-    if (!lightbox.classList.contains("open")) return;
-    if (event.key === "Escape") closeLightbox();
-    if (event.key === "ArrowRight") nextPhoto();
-    if (event.key === "ArrowLeft") previousPhoto();
-  });
+try{
+const savedVoice=localStorage.getItem("pyroRobotVoice");
+if(["male","female","robot","calm"].includes(savedVoice)){
+robotVoice.value=savedVoice;
+}
+}catch(error){}
 
-  // Robot
-  const robotWidget = document.getElementById("robotWidget");
-  const robotMessage = document.getElementById("robotMessage");
-  const visitorAge = document.getElementById("visitorAge");
-  const robotAppearance = document.getElementById("robotAppearance");
-  const robotVoice = document.getElementById("robotVoice");
-
-  function toggleRobot() {
-    robotWidget.classList.toggle("collapsed");
-  }
-
-  function saveAge() {
-    const age = Number(visitorAge.value);
-
-    if (!visitorAge.value) {
-      robotMessage.textContent =
-        "Vek môžeš pokojne preskočiť. Vitaj na PYRO ZONE!";
-      return;
-    }
-
-    if (!Number.isInteger(age) || age < 1 || age > 120) {
-      robotMessage.textContent =
-        "Zadaj platný vek alebo toto políčko preskoč.";
-      return;
-    }
-
-    if (age < 18) {
-      robotMessage.textContent =
-        "Vitaj! Pamätaj, že s pyrotechnikou nikdy nemanipuluj. Sleduj iba profesionálne predstavenia.";
-    } else {
-      robotMessage.textContent =
-        "Vitaj na PYRO ZONE! V galérii si môžeš prezrieť fotografie. Vždy rešpektuj bezpečnostné pravidlá.";
-    }
-  }
-
-  function clearAge() {
-    visitorAge.value = "";
-    robotMessage.textContent =
-      "Vek bol vymazaný. Môžeš pokračovať v prezeraní galérie.";
-  }
-
-  // Uloženie nastavení robota
-  function saveRobotSettings() {
-    const settings = {
-      appearance: robotAppearance.value,
-      voice: robotVoice.value
-    };
-
-    try {
-      localStorage.setItem("pyroRobotSettings", JSON.stringify(settings));
-      applyAppearance();
-      robotMessage.textContent = "Nastavenia robota boli uložené!";
-    } catch (error) {
-      robotMessage.textContent =
-        "Prehliadač neumožnil uložiť nastavenia.";
-    }
-  }
-
-  function applyAppearance() {
-    robotWidget.classList.remove("cute", "professional");
-
-    if (robotAppearance.value === "cute") {
-      robotWidget.classList.add("cute");
-    }
-
-    if (robotAppearance.value === "professional") {
-      robotWidget.classList.add("professional");
-    }
-  }
-
-  function loadRobotSettings() {
-    try {
-      const saved = localStorage.getItem("pyroRobotSettings");
-      if (!saved) return;
-
-      const settings = JSON.parse(saved);
-
-      if (["futuristic", "cute", "professional"].includes(settings.appearance)) {
-        robotAppearance.value = settings.appearance;
-      }
-
-      if (["male", "female", "robot", "calm"].includes(settings.voice)) {
-        robotVoice.value = settings.voice;
-      }
-
-      applyAppearance();
-    } catch (error) {
-      // Ak nastavenia nie sú dostupné, použijú sa predvolené.
-    }
-  }
-
-  robotAppearance.addEventListener("change", applyAppearance);
-
-  // Hlas robota
-  const welcomeText =
-    "Ahoj! Vitaj na stránke PYRO ZONE. " +
-    "Pozri si našu fotografickú galériu. " +
-    "Bezpečnosť je vždy na prvom mieste.";
-
-  function speakText(text) {
-    if (!("speechSynthesis" in window)) {
-      robotMessage.textContent =
-        "Tento prehliadač nepodporuje hlasové privítanie.";
-      return;
-    }
-
-    window.speechSynthesis.cancel();
-
-    const speech = new SpeechSynthesisUtterance(text);
-    speech.lang = "sk-SK";
-
-    const style = robotVoice.value;
-
-    if (style === "male") {
-      speech.pitch = 0.8;
-      speech.rate = 0.95;
-    } else if (style === "female") {
-      speech.pitch = 1.35;
-      speech.rate = 1;
-    } else if (style === "robot") {
-      speech.pitch = 0.65;
-      speech.rate = 0.85;
-    } else {
-      speech.pitch = 1;
-      speech.rate = 0.78;
-    }
-
-    window.speechSynthesis.speak(speech);
-  }
-
-  function speakWelcome() {
-    speakText(welcomeText);
-  }
-
-  function testVoice() {
-    speakText("Ahoj! Toto je skúška hlasu robota PYRO ZONE.");
-  }
-
-  function stopSpeech() {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-  }
-
-  // Načítanie uložených nastavení
-  loadRobotSettings();
-
-  // Pokus o automatické privítanie.
-  // iPhone a niektoré prehliadače môžu vyžadovať kliknutie.
-  window.addEventListener("load", () => {
-    setTimeout(() => {
-      if ("speechSynthesis" in window) {
-        speakWelcome();
-      }
-    }, 1000);
-  });
+/* Automatické privítanie môže iPhone zablokovať,
+kým návštevník prvýkrát nestlačí tlačidlo. */
 </script>
-
 </body>
 </html>
