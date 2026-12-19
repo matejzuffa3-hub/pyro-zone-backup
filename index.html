@@ -33,6 +33,18 @@
       text-decoration: none;
     }
 
+    /* POZADIE S ČASTICAMI */
+
+    .particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+    }
+
     header {
       position: sticky;
       top: 0;
@@ -78,6 +90,8 @@
     main {
       width: min(1100px, 92%);
       margin: auto;
+      position: relative;
+      z-index: 1;
     }
 
     .hero {
@@ -90,6 +104,21 @@
       color: #65caff;
       letter-spacing: 5px;
       text-shadow: 0 0 25px #168bdc;
+      animation: titlePulse 4s ease-in-out infinite;
+    }
+
+    @keyframes titlePulse {
+      0%, 100% {
+        text-shadow:
+          0 0 15px #168bdc,
+          0 0 25px rgba(22, 139, 220, 0.4);
+      }
+
+      50% {
+        text-shadow:
+          0 0 25px #36c5ff,
+          0 0 45px rgba(22, 180, 255, 0.8);
+      }
     }
 
     .hero p {
@@ -229,11 +258,11 @@
       color: #91aac4;
       border-top: 1px solid #24476b;
       font-size: 13px;
+      position: relative;
+      z-index: 1;
     }
 
-    /* =====================================
-       NOVÝ FUTURISTICKÝ 3D ROBOT
-    ===================================== */
+    /* FUTURISTICKÝ 3D ROBOT */
 
     .robot-widget {
       position: fixed;
@@ -274,8 +303,6 @@
       filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.5));
     }
 
-    /* Anténa */
-
     .robot-antenna {
       position: absolute;
       width: 5px;
@@ -303,8 +330,6 @@
         0 0 25px #168bff;
       animation: antennaGlow 1.5s infinite alternate;
     }
-
-    /* Hlava robota */
 
     .robot-head {
       position: absolute;
@@ -348,8 +373,6 @@
       border-radius: 5px;
       background: #5a829f;
     }
-
-    /* Oči */
 
     .robot-eyes {
       position: absolute;
@@ -397,8 +420,6 @@
       box-shadow: 0 0 5px #00bfff;
     }
 
-    /* Bočné panely hlavy */
-
     .robot-ear {
       position: absolute;
       width: 9px;
@@ -431,8 +452,6 @@
       box-shadow: 0 0 5px #00eaff;
     }
 
-    /* Krk */
-
     .robot-neck {
       position: absolute;
       left: 47px;
@@ -443,8 +462,6 @@
       border-radius: 3px;
       z-index: 1;
     }
-
-    /* Telo */
 
     .robot-body {
       position: absolute;
@@ -559,7 +576,7 @@
       font-size: 28px;
     }
 
-    /* Animácie robota */
+    /* ANIMÁCIE ROBOTA */
 
     @keyframes headMove {
       0%, 100% {
@@ -622,7 +639,7 @@
       to { transform: rotateZ(1deg) translateY(-2px); }
     }
 
-    /* Lightbox */
+    /* LIGHTBOX */
 
     .lightbox {
       display: none;
@@ -742,6 +759,12 @@
 </head>
 
 <body>
+
+<canvas
+  id="particlesCanvas"
+  class="particles-canvas"
+  aria-hidden="true"
+></canvas>
 
 <header>
   <nav class="nav">
@@ -878,7 +901,7 @@
 
 <button id="topButton" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Späť hore">↑</button>
 
-<!-- NOVÝ 3D ROBOT -->
+<!-- 3D ROBOT -->
 
 <div class="robot-widget" id="robotWidget">
 
@@ -948,7 +971,7 @@
 
 </div>
 
-<!-- Zväčšenie fotografií -->
+<!-- ZVÄČŠENIE FOTOGRAFIÍ -->
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zväčšená fotografia">
 
@@ -967,10 +990,12 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
-  // Uprav túto adresu, ak má tvoj Worker novú URL.
+  // ADRESA STRÁNKY
+
   const siteURL = "https://pyro-zone.pyro-zone.workers.dev/";
 
-  // QR kód.
+  // QR KÓD
+
   const qrContainer = document.getElementById("qrcodeBottom");
 
   if (typeof QRCode !== "undefined") {
@@ -1030,7 +1055,7 @@
     }
   }
 
-  // Vyhľadávanie v galérii.
+  // VYHĽADÁVANIE V GALÉRII
 
   const searchInput = document.getElementById("searchInput");
   const photoCards = [...document.querySelectorAll(".photo")];
@@ -1049,7 +1074,7 @@
       visible + (visible === 1 ? " fotografia" : " fotografií");
   });
 
-  // Lightbox.
+  // LIGHTBOX
 
   const photos = [...document.querySelectorAll(".photo img")];
   const lightbox = document.getElementById("lightbox");
@@ -1099,7 +1124,7 @@
     if (event.key === "ArrowLeft") previousPhoto();
   });
 
-  // Robot.
+  // ROBOT
 
   const robotWidget = document.getElementById("robotWidget");
   const robotMessage = document.getElementById("robotMessage");
@@ -1145,7 +1170,7 @@
     "Pozri si našu fotografickú galériu. " +
     "Bezpečnosť je vždy na prvom mieste.";
 
-  // Vyhľadanie dostupného slovenského hlasu.
+  // SLOVENSKÝ HLAS
 
   function getBestSlovakVoice() {
     const voices = window.speechSynthesis.getVoices();
@@ -1207,16 +1232,11 @@
     robotWidget.classList.remove("speaking");
   }
 
-  // Prehliadač môže slovenské hlasy načítať oneskorene.
-
   if ("speechSynthesis" in window) {
     window.speechSynthesis.addEventListener("voiceschanged", () => {
       getBestSlovakVoice();
     });
   }
-
-  // Automatické privítanie sa skúsi spustiť po načítaní.
-  // Niektoré prehliadače, najmä na iPhone, vyžadujú kliknutie.
 
   window.addEventListener("load", () => {
     setTimeout(() => {
@@ -1225,6 +1245,122 @@
       }
     }, 1000);
   });
+
+  // MODRÉ FUTURISTICKÉ POHYBLIVÉ ČASTICE
+
+  (() => {
+    const canvas = document.getElementById("particlesCanvas");
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let animationId = null;
+
+    const particleCount = window.innerWidth < 600 ? 22 : 40;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+      width = window.innerWidth;
+      height = window.innerHeight;
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      createParticles();
+      drawParticles();
+    }
+
+    function createParticles() {
+      particles = [];
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 2.2 + 0.7,
+          speedX: (Math.random() - 0.5) * 0.35,
+          speedY: Math.random() * -0.45 - 0.08,
+          opacity: Math.random() * 0.5 + 0.2
+        });
+      }
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, width, height);
+
+      particles.forEach(p => {
+        if (!reducedMotion) {
+          p.x += p.speedX;
+          p.y += p.speedY;
+        }
+
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+
+        ctx.fillStyle = `rgba(70, 195, 255, ${p.opacity})`;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "#168bdc";
+        ctx.fill();
+      });
+
+      ctx.shadowBlur = 0;
+    }
+
+    function animateParticles() {
+      if (document.hidden) {
+        animationId = null;
+        return;
+      }
+
+      drawParticles();
+      animationId = requestAnimationFrame(animateParticles);
+    }
+
+    function startParticles() {
+      if (animationId !== null) return;
+
+      drawParticles();
+
+      if (!reducedMotion) {
+        animationId = requestAnimationFrame(animateParticles);
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (animationId !== null) {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+      } else {
+        startParticles();
+      }
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+
+    resizeCanvas();
+    startParticles();
+  })();
+
 </script>
 
 </body>
