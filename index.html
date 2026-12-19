@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="sk">
 <head>
@@ -1192,8 +1193,6 @@
 
 <body>
 
-<!-- ÚVODNÁ OBRAZOVKA -->
-
 <div class="intro-screen" id="introScreen">
   <div class="intro-logo">PYRO ZONE</div>
   <div class="intro-version">VERSION 2.1</div>
@@ -1214,8 +1213,6 @@
 
 <header>
   <nav class="nav">
-
-    <!-- PÔVODNÉ LOGO S LEBKOU -->
 
     <a class="logo" href="#domov" aria-label="PYRO ZONE – Domov">
 
@@ -1273,8 +1270,6 @@
 
 <main>
 
-  <!-- DOMOV -->
-
   <section class="hero" id="domov">
 
     <h1>PYRO ZONE</h1>
@@ -1294,8 +1289,6 @@
 
   </section>
 
-  <!-- GALÉRIA -->
-
   <section id="galeria">
 
     <h2 class="section-title">FOTOGALÉRIA</h2>
@@ -1311,8 +1304,6 @@
       <span id="photoCount">12 fotografií</span>
 
     </div>
-
-    <!-- NOVÉ FILTRE -->
 
     <div class="filter-buttons">
 
@@ -1408,8 +1399,6 @@
 
   </section>
 
-  <!-- BEZPEČNOSŤ -->
-
   <section id="bezpecnost">
 
     <h2 class="section-title">BEZPEČNOSŤ</h2>
@@ -1428,8 +1417,6 @@
     </div>
 
   </section>
-
-  <!-- QR KÓD -->
 
   <section class="qr-section" id="qr">
 
@@ -1453,8 +1440,6 @@
 
 </main>
 
-<!-- PÄTIČKA -->
-
 <footer>
 
   <p>© 2026 PYRO ZONE</p>
@@ -1471,8 +1456,6 @@
   aria-label="Späť hore">
   ↑
 </button>
-
-<!-- ROBOT -->
 
 <div class="robot-widget" id="robotWidget">
 
@@ -1575,13 +1558,11 @@
   <button
     class="robot-toggle"
     onclick="toggleRobot()"
-    aria-label="Otvoriť alebo zavrieť robota">
+    aria-label="Otvoriť robota">
     🤖
   </button>
 
 </div>
-
-<!-- LIGHTBOX -->
 
 <div
   class="lightbox"
@@ -1622,6 +1603,15 @@
 ========================================= */
 
 const siteURL = "https://pyro-zone.pyro-zone.workers.dev/";
+
+/*
+  OPRAVA:
+  Tieto elementy musia byť načítané ešte pred
+  spustením vianočného režimu.
+*/
+
+const robotWidget = document.getElementById("robotWidget");
+const robotMessage = document.getElementById("robotMessage");
 
 /* =========================================
    ÚVODNÁ OBRAZOVKA
@@ -2029,13 +2019,26 @@ document.addEventListener("keydown", event => {
    ROBOT – OTVÁRANIE A ZATVÁRANIE
 ========================================= */
 
-const robotWidget = document.getElementById("robotWidget");
-
-const robotMessage = document.getElementById("robotMessage");
+/*
+  robotWidget a robotMessage sú už deklarované
+  vyššie, preto ich tu nesmieme deklarovať druhýkrát.
+*/
 
 function toggleRobot() {
 
   robotWidget.classList.toggle("collapsed");
+
+  const button = robotWidget.querySelector(".robot-toggle");
+
+  const isCollapsed =
+    robotWidget.classList.contains("collapsed");
+
+  button.textContent = isCollapsed ? "🤖" : "✕";
+
+  button.setAttribute(
+    "aria-label",
+    isCollapsed ? "Otvoriť robota" : "Zavrieť robota"
+  );
 
 }
 
@@ -2487,12 +2490,6 @@ window.addEventListener("load", () => {
     robotMessage.textContent = greeting;
 
     addChatMessage(greeting, "bot");
-
-    /*
-      Automatické prehrávanie môže iPhone alebo Safari
-      blokovať, kým používateľ neuskutoční interakciu.
-      Preto sa hlas prehráva tlačidlom PREČÍTAŤ.
-    */
 
   }, 1200);
 
