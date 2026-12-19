@@ -276,7 +276,7 @@
       right: 15px;
       bottom: 15px;
       z-index: 50;
-      width: min(330px, calc(100vw - 30px));
+      width: min(350px, calc(100vw - 30px));
     }
 
     .robot-panel {
@@ -506,15 +506,6 @@
       min-height: 40px;
     }
 
-    .robot-panel label { color: #c9e8ff; font-size: 12px; }
-
-    .robot-panel input {
-      width: 100%;
-      margin: 8px 0;
-      background: #071c32;
-      border: 1px solid #3c8fbd;
-    }
-
     .robot-controls { display: flex; gap: 7px; flex-wrap: wrap; }
 
     .robot-controls button,
@@ -598,6 +589,95 @@
     @keyframes headSpeak {
       from { transform: rotateZ(-1deg) translateY(0); }
       to { transform: rotateZ(1deg) translateY(-2px); }
+    }
+
+    /* NOVÉ: CHAT ROBOTA */
+    .robot-chat {
+      border-top: 1px solid rgba(105,202,255,0.35);
+      margin-top: 12px;
+      padding-top: 12px;
+    }
+
+    .chat-log {
+      height: 165px;
+      overflow-y: auto;
+      padding: 7px;
+      border-radius: 12px;
+      background: rgba(3,15,29,0.55);
+      margin-bottom: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: #168bdc #071426;
+    }
+
+    .chat-message {
+      width: fit-content;
+      max-width: 95%;
+      padding: 8px 10px;
+      border-radius: 12px;
+      margin: 7px 0;
+      font-size: 12px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .chat-message.bot {
+      background: #163c5b;
+      color: #e1efff;
+      border: 1px solid #28648c;
+    }
+
+    .chat-message.user {
+      background: #087ebd;
+      color: white;
+      margin-left: auto;
+      border: 1px solid #39baff;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chat-form input {
+      width: 100%;
+      min-width: 0;
+      flex: 1;
+      margin: 0;
+      border-radius: 18px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .chat-form button,
+    .chat-extra button {
+      border: 1px solid rgba(115,218,255,0.35);
+      border-radius: 18px;
+      background: linear-gradient(135deg,#168bdc,#07518e);
+      color: white;
+      padding: 9px 11px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 11px;
+    }
+
+    .chat-form button:hover,
+    .chat-extra button:hover {
+      background: #36adff;
+    }
+
+    .chat-extra {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .chat-status {
+      color: #9dc8e7;
+      font-size: 10px;
+      margin-top: 8px;
     }
 
     /* LIGHTBOX */
@@ -691,7 +771,7 @@
 <header>
   <nav class="nav">
 
-    <!-- NOVÉ LOGO: LEBKA V ŠESŤUHOLNÍKU -->
+    <!-- LOGO: LEBKA V ŠESŤUHOLNÍKU -->
     <a class="logo" href="#domov" aria-label="PYRO ZONE – Domov">
       <svg class="logo-skull" viewBox="0 0 100 100"
            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -809,7 +889,7 @@
 <button id="topButton" onclick="window.scrollTo({top:0,behavior:'smooth'})"
   aria-label="Späť hore">↑</button>
 
-<!-- 3D ROBOT -->
+<!-- 3D ROBOT S NOVÝM CHATOM -->
 <div class="robot-widget" id="robotWidget">
   <div class="robot-panel">
     <div class="robot-top">
@@ -834,19 +914,40 @@
     </div>
 
     <p class="robot-message" id="robotMessage">
-      Ahoj! Vitaj na stránke PYRO ZONE. Môžeš si prezrieť našu
-      fotografickú galériu. Nezabúdaj na bezpečnosť!
+      Ahoj! Som robot PYRO ZONE. Napíš mi správu alebo použi mikrofón.
     </p>
 
-    <label for="visitorAge">Vek (nepovinné):</label>
-    <input id="visitorAge" type="number" min="1" max="120"
-      placeholder="Zadaj vek alebo preskoč">
+    <!-- NOVÉ CHATOVACIE OKNO -->
+    <div class="robot-chat">
+      <div class="chat-log" id="chatLog" aria-live="polite">
+        <div class="chat-message bot">
+          Ahoj! 🤖 Som PYRO ROBOT. Môžeš sa ma pýtať na stránku,
+          galériu alebo bezpečnosť.
+        </div>
+      </div>
 
-    <div class="robot-controls">
-      <button onclick="saveAge()">Potvrdiť vek</button>
-      <button onclick="clearAge()">Vymazať vek</button>
-      <button onclick="speakWelcome()">Vypočuť privítanie</button>
-      <button onclick="stopSpeech()">Vypnúť hlas</button>
+      <form class="chat-form" id="chatForm">
+        <input
+          id="chatInput"
+          type="text"
+          placeholder="Napíš správu..."
+          autocomplete="off"
+          maxlength="500"
+          aria-label="Správa pre robota"
+          required>
+        <button type="submit">POSLAŤ</button>
+      </form>
+
+      <div class="chat-extra">
+        <button type="button" id="micButton">🎤 HOVORIŤ</button>
+        <button type="button" id="readButton">🔊 PREČÍTAŤ</button>
+        <button type="button" id="stopButton">⏹ STOP</button>
+        <button type="button" id="clearChatButton">VYMAZAŤ CHAT</button>
+      </div>
+
+      <p class="chat-status" id="chatStatus">
+        Robot je pripravený. Hlasové funkcie závisia od prehliadača.
+      </p>
     </div>
   </div>
 
@@ -989,102 +1090,289 @@
     if (event.key === "ArrowLeft") previousPhoto();
   });
 
-  // ROBOT
+  // ROBOT – OTVÁRANIE A ZATVÁRANIE
   const robotWidget = document.getElementById("robotWidget");
   const robotMessage = document.getElementById("robotMessage");
-  const visitorAge = document.getElementById("visitorAge");
 
   function toggleRobot() {
     robotWidget.classList.toggle("collapsed");
   }
 
-  function saveAge() {
-    const age = Number(visitorAge.value);
+  // CHAT ROBOTA
+  const chatLog = document.getElementById("chatLog");
+  const chatInput = document.getElementById("chatInput");
+  const chatForm = document.getElementById("chatForm");
+  const chatStatus = document.getElementById("chatStatus");
 
-    if (!visitorAge.value) {
-      robotMessage.textContent =
-        "Vek môžeš pokojne preskočiť. Vitaj na PYRO ZONE!";
-      return;
-    }
+  let lastBotReply =
+    "Ahoj! Som robot PYRO ZONE. Ako ti môžem pomôcť?";
 
-    if (!Number.isInteger(age) || age < 1 || age > 120) {
-      robotMessage.textContent =
-        "Zadaj platný vek alebo toto políčko preskoč.";
-      return;
-    }
-
-    robotMessage.textContent = age < 18
-      ? "Ďakujem! Pamätaj, že s pyrotechnikou nikdy nemanipuluj. Sleduj iba profesionálne predstavenia."
-      : "Ďakujem za informáciu! V galérii si môžeš prezrieť fotografie. Vždy rešpektuj bezpečnostné pravidlá.";
+  function addChatMessage(text, sender) {
+    const message = document.createElement("div");
+    message.className = "chat-message " + sender;
+    message.textContent = text;
+    chatLog.appendChild(message);
+    chatLog.scrollTop = chatLog.scrollHeight;
   }
 
-  function clearAge() {
-    visitorAge.value = "";
-    robotMessage.textContent =
-      "Vek bol vymazaný. Môžeš pokračovať v prezeraní galérie.";
+  function normalizeText(text) {
+    return text.toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim();
   }
 
-  const welcomeText =
-    "Ahoj! Vitaj na stránke PYRO ZONE. " +
-    "Pozri si našu fotografickú galériu. " +
-    "Bezpečnosť je vždy na prvom mieste.";
+  function getBotReply(message) {
+    const text = normalizeText(message);
 
-  // SLOVENSKÝ HLAS
+    if (/^(ahoj|cau|nazdar|dobry den|dobry vecer|hello)\b/.test(text)) {
+      return "Ahoj! 🤖 Vitaj na PYRO ZONE. Čo by si chcel vedieť?";
+    }
+
+    if (text.includes("kto si") || text.includes("ako sa volas")) {
+      return "Som PYRO ROBOT, virtuálny sprievodca na stránke PYRO ZONE.";
+    }
+
+    if (text.includes("co si") || text.includes("robot")) {
+      return "Som virtuálny robot vytvorený pomocou HTML, CSS a JavaScriptu. Mám chat a hlasové funkcie.";
+    }
+
+    if (text.includes("pyro zone") || text.includes("stranka") || text.includes("web")) {
+      return "PYRO ZONE je fotografická stránka s galériou, bezpečnostnými informáciami a QR kódom.";
+    }
+
+    if (text.includes("galeria") || text.includes("fotky") || text.includes("fotografie")) {
+      return "V sekcii GALÉRIA nájdeš 12 fotografií. Kliknutím na fotografiu ju môžeš zväčšiť a prezerať ďalšie.";
+    }
+
+    if (text.includes("qr") || text.includes("kod")) {
+      return "QR kód nájdeš v spodnej časti stránky. Môžeš si ho stiahnuť alebo zdieľať odkaz na stránku.";
+    }
+
+    if (text.includes("bezpecnost") || text.includes("bezpecne")) {
+      return "Bezpečnosť je vždy prvoradá. S pyrotechnikou nemanipuluj. Sleduj iba profesionálne organizované predstavenia a dodržiavaj pokyny zodpovedných dospelých.";
+    }
+
+    if (text.includes("pyrotechnika") || text.includes("petarda") || text.includes("ohnostroj")) {
+      return "Pyrotechnika môže spôsobiť zranenia a požiare. Nikdy ju nezapaľuj, nerozoberaj ani neupravuj. Bezpečnejšie je sledovať profesionálne predstavenie.";
+    }
+
+    if (text.includes("pocasie") || text.includes("teplota")) {
+      return "Momentálne nemám prístup k aktuálnemu počasiu ani internetu.";
+    }
+
+    if (text.includes("kolko je hodin")) {
+      return "Aktuálny čas podľa tvojho zariadenia je " +
+        new Date().toLocaleTimeString("sk-SK", {
+          hour: "2-digit",
+          minute: "2-digit"
+        }) + ".";
+    }
+
+    if (text.includes("datum") || text.includes("aky je dnes")) {
+      return "Dnešný dátum podľa tvojho zariadenia je " +
+        new Date().toLocaleDateString("sk-SK") + ".";
+    }
+
+    if (text.includes("dakujem") || text.includes("vdaka")) {
+      return "Nemáš za čo! 🤖 Rád som pomohol.";
+    }
+
+    if (text.includes("pomoc") || text.includes("co vies")) {
+      return "Môžem odpovedať na základné otázky o stránke, galérii, QR kóde, bezpečnosti a niektorých všeobecných témach.";
+    }
+
+    if (text.includes("vtip")) {
+      return "Prečo robot nikdy nemešká? Lebo má vždy správne nastavený časovač! 🤖";
+    }
+
+    if (text.includes("slovensko") || text.includes("slovakia")) {
+      return "Slovensko je krásna krajina v strednej Európe.";
+    }
+
+    if (text.includes("bratislava")) {
+      return "Bratislava je hlavné mesto Slovenska.";
+    }
+
+    if (text.includes("vesmir") || text.includes("planeta")) {
+      return "Vesmír je obrovský a stále objavujeme nové zaujímavé veci.";
+    }
+
+    if (text.includes("html") || text.includes("programovanie") || text.includes("javascript")) {
+      return "HTML vytvára štruktúru stránky, CSS jej vzhľad a JavaScript pridáva interaktivitu.";
+    }
+
+    if (text.includes("ako sa mas")) {
+      return "Ďakujem za opýtanie! Fungujem výborne. 🤖";
+    }
+
+    if (text.includes("chatgpt") || text.includes("umela inteligencia")) {
+      return "Nie som plnohodnotný ChatGPT. Používam predpripravené odpovede a jednoduché rozpoznávanie kľúčových slov.";
+    }
+
+    if (text.includes("ano")) {
+      return "Výborne! Čo by si chcel vedieť ďalej?";
+    }
+
+    if (text.includes("nie")) {
+      return "Rozumiem. Ak budeš niečo potrebovať, môžeš mi napísať.";
+    }
+
+    return "To je zaujímavá otázka! Zatiaľ poznám najmä informácie o stránke PYRO ZONE a niekoľko všeobecných tém. Skús otázku položiť inak.";
+  }
+
+  function answerMessage(text) {
+    const cleanText = text.trim();
+
+    if (!cleanText) return;
+
+    addChatMessage(cleanText, "user");
+
+    const reply = getBotReply(cleanText);
+    lastBotReply = reply;
+
+    addChatMessage(reply, "bot");
+    robotMessage.textContent = reply;
+  }
+
+  chatForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const message = chatInput.value;
+    chatInput.value = "";
+
+    answerMessage(message);
+  });
+
+  // HLASOVÉ ČÍTANIE ODPOVEDÍ
   function getBestSlovakVoice() {
     const voices = window.speechSynthesis.getVoices();
-    const slovakVoices = voices.filter(voice =>
+
+    return voices.find(voice =>
       voice.lang.toLowerCase().startsWith("sk")
-    );
-
-    if (slovakVoices.length === 0) return null;
-
-    return slovakVoices.find(voice =>
-      /slovak|sloven/i.test(voice.name)
-    ) || slovakVoices[0];
+    ) || voices.find(voice =>
+      voice.lang.toLowerCase().startsWith("cs")
+    ) || null;
   }
 
-  function speakWelcome() {
+  function speakText(text) {
     if (!("speechSynthesis" in window)) {
-      robotMessage.textContent =
-        "Tento prehliadač nepodporuje hlasové privítanie.";
+      chatStatus.textContent =
+        "Tento prehliadač nepodporuje hlasový výstup.";
       return;
     }
 
     window.speechSynthesis.cancel();
 
-    const speech = new SpeechSynthesisUtterance(welcomeText);
+    const speech = new SpeechSynthesisUtterance(text);
     speech.lang = "sk-SK";
     speech.rate = 0.95;
     speech.pitch = 1;
 
-    const slovakVoice = getBestSlovakVoice();
-    if (slovakVoice) speech.voice = slovakVoice;
+    const voice = getBestSlovakVoice();
+    if (voice) speech.voice = voice;
 
-    speech.onstart = () => robotWidget.classList.add("speaking");
-    speech.onend = () => robotWidget.classList.remove("speaking");
-    speech.onerror = () => robotWidget.classList.remove("speaking");
+    speech.onstart = () => {
+      robotWidget.classList.add("speaking");
+      chatStatus.textContent = "Robot práve rozpráva...";
+    };
+
+    speech.onend = () => {
+      robotWidget.classList.remove("speaking");
+      chatStatus.textContent = "Robot je pripravený.";
+    };
+
+    speech.onerror = () => {
+      robotWidget.classList.remove("speaking");
+      chatStatus.textContent = "Hlas sa nepodarilo prehrať.";
+    };
 
     window.speechSynthesis.speak(speech);
   }
 
-  function stopSpeech() {
+  document.getElementById("readButton").addEventListener("click", () => {
+    speakText(lastBotReply);
+  });
+
+  document.getElementById("stopButton").addEventListener("click", () => {
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
-    robotWidget.classList.remove("speaking");
-  }
 
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.addEventListener("voiceschanged", () => {
-      getBestSlovakVoice();
+    robotWidget.classList.remove("speaking");
+    chatStatus.textContent = "Hlas bol zastavený.";
+  });
+
+  document.getElementById("clearChatButton").addEventListener("click", () => {
+    chatLog.innerHTML = "";
+    lastBotReply = "Chat bol vymazaný.";
+    addChatMessage(
+      "Chat bol vymazaný. Môžeme začať odznova! 🤖",
+      "bot"
+    );
+    robotMessage.textContent = "Chat bol vymazaný.";
+  });
+
+  // HLASOVÉ ZADÁVANIE
+  const micButton = document.getElementById("micButton");
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  let recognition = null;
+  let isListening = false;
+
+  if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.lang = "sk-SK";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+      isListening = true;
+      micButton.textContent = "🎤 POČÚVAM...";
+      chatStatus.textContent = "Hovor teraz po slovensky.";
+    };
+
+    recognition.onresult = event => {
+      const spokenText = event.results[0][0].transcript;
+      answerMessage(spokenText);
+    };
+
+    recognition.onerror = event => {
+      chatStatus.textContent =
+        "Mikrofón sa nepodarilo použiť. Skontroluj jeho povolenie.";
+    };
+
+    recognition.onend = () => {
+      isListening = false;
+      micButton.textContent = "🎤 HOVORIŤ";
+      if (!robotWidget.classList.contains("speaking")) {
+        chatStatus.textContent = "Robot je pripravený.";
+      }
+    };
+
+    micButton.addEventListener("click", () => {
+      if (!recognition) return;
+
+      if (isListening) {
+        recognition.stop();
+        return;
+      }
+
+      try {
+        recognition.start();
+      } catch (error) {
+        chatStatus.textContent =
+          "Mikrofón sa nepodarilo spustiť. Skús to znova.";
+      }
+    });
+
+  } else {
+    micButton.addEventListener("click", () => {
+      chatStatus.textContent =
+        "Tento prehliadač nepodporuje hlasové zadávanie. Môžeš písať správy.";
     });
   }
-
-  window.addEventListener("load", () => {
-    setTimeout(() => {
-      if ("speechSynthesis" in window) speakWelcome();
-    }, 1000);
-  });
 
   // MODRÉ FUTURISTICKÉ POHYBLIVÉ ČASTICE
   (() => {
@@ -1193,6 +1481,8 @@
     resizeCanvas();
     startParticles();
   })();
+
+  // HLASOVÉ FUNKCIE SA SPUSTIA AŽ PO STLAČENÍ TLAČIDLA
 </script>
 
 </body>
