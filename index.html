@@ -2918,11 +2918,17 @@ window.addEventListener("load", () => {
 
   }
 
-  function startSnow() {
+ function startSnow() {
 
-    if (animationId !== null) return;
+  if (animationId !== null) return;
 
+  drawSnow();
+
+  if (!reducedMotion) {
     animationId = requestAnimationFrame(animateSnow);
+  }
+
+}
 
   }
 
