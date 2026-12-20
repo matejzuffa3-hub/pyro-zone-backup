@@ -2829,7 +2829,26 @@ window.addEventListener("load", () => {
 
   startSnow();
 
-})();
+})();function getVisiblePhotos() {
+  return photoCards
+    .filter(card => !card.hidden)
+    .map(card => card.querySelector("img"));
+}let lastFocusedElement = null;
+
+// Pri otvorení lightboxu:
+lastFocusedElement = document.activeElement;
+
+// Pri zatvorení:
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  document.body.style.overflow = "";
+
+  if (lastFocusedElement) {
+    lastFocusedElement.focus();
+  }
+}const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
 
 /* =========================================
    KONIEC PYRO ZONE 2.1
