@@ -904,55 +904,152 @@ input:focus-visible {
     }
 
     /* LIGHTBOX */
+/* =========================================
+   LIGHTBOX – OPRAVENÁ VERZIA
+========================================= */
 
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(0,0,0,0.94);
-      align-items: center;
-      justify-content: center;
-      padding: 15px;
-    }
+const photos = [...document.querySelectorAll(".photo img")];
 
-    .lightbox.open {
-      display: flex;
-    }
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const photoCounter = document.getElementById("photoCounter");
 
-    .lightbox-content {
-      width: min(900px,100%);
-      text-align: center;
-    }
+const closeLightboxButton =
+  lightbox.querySelector(".lightbox-close");
 
-    .lightbox img {
-      max-width: 100%;
-      max-height: 75vh;
-      object-fit: contain;
-      border-radius: 10px;
-    }
+let currentPhoto = 0;
+let visiblePhotos = [];
+let previousFocus = null;
 
-    .lightbox button {
-      background: #168bdc;
-      color: white;
-      border: 0;
-      border-radius: 20px;
-      padding: 10px 15px;
-      margin: 8px;
-      cursor: pointer;
-      font-size: 15px;
-    }
+function getVisiblePhotos() {
+  return photoCards
+    .filter(card => !card.hidden)
+    .map(card => card.querySelector("img"))
+    .filter(Boolean);
+}
 
-    .lightbox-close {
-      position: absolute;
-      top: 15px;
-      right: 15px;
-    }
+function openLightbox(photo) {
+  visiblePhotos = getVisiblePhotos();
 
-    #photoCounter {
-      color: white;
-      margin: 10px;
+  currentPhoto = visiblePhotos.indexOf(photo);
+
+  if (currentPhoto < 0 || visiblePhotos.length === 0) return;
+
+  previousFocus = document.activeElement;
+
+  showPhoto();
+
+  lightbox.classList.add("open");
+  document.body.style.overflow = "hidden";
+
+  closeLightboxButton.focus();
+}
+
+function showPhoto() {
+  if (!visiblePhotos.length) return;
+
+  const photo = visiblePhotos[currentPhoto];
+
+  lightboxImage.src = photo.src;
+  lightboxImage.alt = photo.alt;
+
+  photoCounter.textContent =
+    `${currentPhoto + 1} / ${visiblePhotos.length}`;
+}
+
+function nextPhoto() {
+  if (!visiblePhotos.length) return;
+
+  currentPhoto =
+    (currentPhoto + 1) % visiblePhotos.length;
+
+  showPhoto();
+}
+
+function previousPhoto() {
+  if (!visiblePhotos.length) return;
+
+  currentPhoto =
+    (currentPhoto - 1 + visiblePhotos.length) %
+    visiblePhotos.length;
+
+  showPhoto();
+}
+
+function closeLightbox() {
+  if (!lightbox.classList.contains("open")) return;
+
+  lightbox.classList.remove("open");
+  lightboxImage.removeAttribute("src");
+
+  document.body.style.overflow = "";
+
+  if (previousFocus && typeof previousFocus.focus === "function") {
+    previousFocus.focus();
+  }
+}
+
+photos.forEach(photo => {
+  photo.tabIndex = 0;
+  photo.setAttribute("role", "button");
+  photo.setAttribute("aria-label", "Zväčšiť fotografiu: " + photo.alt);
+
+  photo.addEventListener("click", () => {
+    openLightbox(photo);
+  });
+
+  photo.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openLightbox(photo);
     }
+  });
+});
+
+lightbox.addEventListener("click", event => {
+  if (event.target === lightbox) {
+    closeLightbox();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (!lightbox.classList.contains("open")) return;
+
+  if (event.key === "Escape") {
+    closeLightbox();
+  }
+
+  if (event.key === "ArrowRight") {
+    event.preventDefault();
+    nextPhoto();
+  }
+
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    previousPhoto();
+  }
+
+  // Základné udržanie fokusu v okne fotografie
+  if (event.key === "Tab") {
+    const focusable = [
+      ...lightbox.querySelectorAll("button")
+    ];
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (
+      !event.shiftKey &&
+      document.activeElement === last
+    ) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+});
 
     /* HORE */
 
