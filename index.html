@@ -2867,9 +2867,10 @@ window.addEventListener("load", () => {
 
     snowflakes.forEach(flake => {
 
-      flake.y += flake.speed;
-
-      flake.x += flake.drift;
+      if (!reducedMotion) {
+  flake.y += flake.speed;
+  flake.x += flake.drift;
+}
 
       if (flake.y > height + 5) {
 
