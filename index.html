@@ -8,7 +8,29 @@
   <meta name="description" content="PYRO ZONE 2.1 – futuristická fotografická galéria.">
   <title>PYRO ZONE 2.1</title>
 
-  <style>
+  <style> /* OPRAVY PRÍSTUPNOSTI A KLÁVESNICE */
+
+.photo img {
+  cursor: pointer;
+}
+
+.photo img:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #36c5ff;
+  outline-offset: 3px;
+}
+
+.photo[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-canvas {
+    display: none !important;
+  }
+}
     * {
       box-sizing: border-box;
       margin: 0;
